@@ -1,0 +1,12 @@
+{
+    "url_model": {
+        "roc_auc": 0.8418,
+        "brier_score": 0.16,
+        "rows": 783705
+    },
+    "job_model": {
+        "roc_auc": 0.9846,
+        "brier_score": 0.0122,
+        "rows": 17880
+    }
+}
