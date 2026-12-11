@@ -75,14 +75,24 @@ class AnalyzeRequest(BaseModel):
     url: HttpUrl
 
 
+class ExtractedSection(BaseModel):
+    heading: str
+    paragraphs: List[str] = []
+    bullets: List[str] = []
+
+
 class ExtractedPageData(BaseModel):
     title: Optional[str] = None
     company: Optional[str] = None
     location: Optional[str] = None
     employment_type: Optional[str] = None
     salary: Optional[str] = None
+    duration: Optional[str] = None
+    experience: Optional[str] = None
+    contact_emails: List[str] = []
     meta_description: Optional[str] = None
     headings: List[str] = []
+    sections: List[ExtractedSection] = []
     job_description: str = ""
     char_count: int = 0
 

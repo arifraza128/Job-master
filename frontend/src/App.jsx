@@ -14,9 +14,13 @@ import {
   MapPin,
   Briefcase,
   DollarSign,
+  Calendar,
+  Award,
+  Mail,
   ExternalLink,
   ChevronDown,
   ChevronUp,
+  ListChecks,
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 
@@ -29,7 +33,8 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [modelInfo, setModelInfo] = useState(null);
   const [history, setHistory] = useState([]);
-  const [showFullDescription, setShowFullDescription] = useState(false);
+  const [showAllSections, setShowAllSections] = useState(false);
+  const [viewMode, setViewMode] = useState('formatted');
 
   const fetchMeta = async () => {
     try {
@@ -57,7 +62,8 @@ export default function App() {
     setLoading(true);
     setError(null);
     setResult(null);
-    setShowFullDescription(false);
+    setShowAllSections(false);
+    setViewMode('formatted');
 
     try {
       const res = await fetch(`${API_BASE}/api/analyze`, {
@@ -237,137 +243,238 @@ export default function App() {
               </div>
             </div>
 
-            <div className="border-t pt-6 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="border-t pt-6 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <FileText className="w-5 h-5 text-blue-600" />
-                  <h4 className="font-semibold text-lg text-gray-800">Extracted Page &amp; Job Data</h4>
+                  <h4 className="font-semibold text-lg text-gray-800">Extracted Job Posting</h4>
                 </div>
-                <a
-                  href={result.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-blue-600 hover:underline inline-flex items-center gap-1"
-                >
-                  Open original link
-                  <ExternalLink className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex items-center gap-3">
+                  {result.extracted_data && (
+                    <div className="inline-flex rounded-lg border border-gray-200 bg-gray-50 p-0.5 text-xs">
+                      <button
+                        type="button"
+                        onClick={() => setViewMode('formatted')}
+                        className={`px-2.5 py-1 rounded-md font-medium transition ${
+                          viewMode === 'formatted'
+                            ? 'bg-white text-blue-700 shadow-sm'
+                            : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                      >
+                        Structured
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setViewMode('raw')}
+                        className={`px-2.5 py-1 rounded-md font-medium transition ${
+                          viewMode === 'raw'
+                            ? 'bg-white text-blue-700 shadow-sm'
+                            : 'text-gray-600 hover:text-gray-900'
+                        }`}
+                      >
+                        Raw Text
+                      </button>
+                    </div>
+                  )}
+                  <a
+                    href={result.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-xs font-medium text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                  >
+                    Open link
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
               </div>
 
               {result.extracted_data ? (
-                <div className="space-y-4">
-                  {result.extracted_data.title && (
+                <div className="space-y-5">
+                  {/* Job Header Card */}
+                  <div className="p-4 rounded-xl bg-gradient-to-r from-slate-50 to-blue-50/60 border border-slate-200 space-y-3">
                     <div>
-                      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                        Job / Page Title
+                      <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
+                        Role / Page Title
                       </p>
-                      <p className="text-base font-semibold text-gray-900 mt-0.5">
-                        {result.extracted_data.title}
-                      </p>
-                    </div>
-                  )}
-
-                  {(result.extracted_data.company ||
-                    result.extracted_data.location ||
-                    result.extracted_data.employment_type ||
-                    result.extracted_data.salary) && (
-                    <div className="flex flex-wrap gap-2 text-xs">
+                      <h5 className="text-xl font-bold text-slate-900 mt-0.5">
+                        {result.extracted_data.title || result.domain}
+                      </h5>
                       {result.extracted_data.company && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 font-medium">
-                          <Building2 className="w-3.5 h-3.5" />
+                        <p className="text-sm font-medium text-blue-700 mt-0.5 inline-flex items-center gap-1.5">
+                          <Building2 className="w-4 h-4" />
                           {result.extracted_data.company}
-                        </span>
-                      )}
-                      {result.extracted_data.location && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 text-gray-800 border border-gray-200 font-medium">
-                          <MapPin className="w-3.5 h-3.5" />
-                          {result.extracted_data.location}
-                        </span>
-                      )}
-                      {result.extracted_data.employment_type && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200 font-medium">
-                          <Briefcase className="w-3.5 h-3.5" />
-                          {result.extracted_data.employment_type}
-                        </span>
-                      )}
-                      {result.extracted_data.salary && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 text-green-800 border border-green-200 font-medium">
-                          <DollarSign className="w-3.5 h-3.5" />
-                          {result.extracted_data.salary}
-                        </span>
+                        </p>
                       )}
                     </div>
-                  )}
 
-                  {result.extracted_data.meta_description && (
-                    <div className="p-3 rounded-lg bg-blue-50/60 border border-blue-100">
-                      <p className="text-xs uppercase tracking-wider text-blue-700 font-semibold mb-1">
-                        Summary
-                      </p>
-                      <p className="text-sm text-gray-700">{result.extracted_data.meta_description}</p>
-                    </div>
-                  )}
-
-                  {result.extracted_data.headings?.length > 0 && (
-                    <div>
-                      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1.5">
-                        Key Sections Found
-                      </p>
-                      <div className="flex flex-wrap gap-1.5">
-                        {result.extracted_data.headings.map((heading, idx) => (
-                          <span
-                            key={idx}
-                            className="text-xs px-2.5 py-1 rounded bg-gray-100 text-gray-700 border border-gray-200"
-                          >
-                            {heading}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <div>
-                    <div className="flex items-center justify-between mb-1.5">
-                      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
-                        Job Description / Extracted Content
-                      </p>
-                      {result.extracted_data.char_count > 0 && (
-                        <span className="text-xs text-gray-400">
-                          {result.extracted_data.char_count.toLocaleString()} characters
-                        </span>
-                      )}
-                    </div>
-                    {result.extracted_data.job_description ? (
-                      <div className="space-y-2">
-                        <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-sm text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
-                          {showFullDescription || result.extracted_data.job_description.length <= 900
-                            ? result.extracted_data.job_description
-                            : `${result.extracted_data.job_description.slice(0, 900)}...`}
-                        </div>
-                        {result.extracted_data.job_description.length > 900 && (
-                          <button
-                            type="button"
-                            onClick={() => setShowFullDescription((prev) => !prev)}
-                            className="text-xs font-medium text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
-                          >
-                            {showFullDescription ? (
-                              <>
-                                Show less <ChevronUp className="w-3.5 h-3.5" />
-                              </>
-                            ) : (
-                              <>
-                                Show full extracted text <ChevronDown className="w-3.5 h-3.5" />
-                              </>
-                            )}
-                          </button>
+                    {/* Structured Key Metadata Grid */}
+                    {(result.extracted_data.location ||
+                      result.extracted_data.employment_type ||
+                      result.extracted_data.salary ||
+                      result.extracted_data.duration ||
+                      result.extracted_data.experience ||
+                      result.extracted_data.contact_emails?.length > 0) && (
+                      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 border-t border-slate-200/80">
+                        {result.extracted_data.location && (
+                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                            <MapPin className="w-4 h-4 text-slate-500 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Location</p>
+                              <p className="text-xs font-medium text-slate-800 truncate">{result.extracted_data.location}</p>
+                            </div>
+                          </div>
+                        )}
+                        {result.extracted_data.employment_type && (
+                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                            <Briefcase className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Type</p>
+                              <p className="text-xs font-medium text-slate-800 truncate">{result.extracted_data.employment_type}</p>
+                            </div>
+                          </div>
+                        )}
+                        {result.extracted_data.salary && (
+                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                            <DollarSign className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Stipend / Salary</p>
+                              <p className="text-xs font-medium text-slate-800 truncate">{result.extracted_data.salary}</p>
+                            </div>
+                          </div>
+                        )}
+                        {result.extracted_data.duration && (
+                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                            <Calendar className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Duration</p>
+                              <p className="text-xs font-medium text-slate-800 truncate">{result.extracted_data.duration}</p>
+                            </div>
+                          </div>
+                        )}
+                        {result.extracted_data.experience && (
+                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                            <Award className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Experience</p>
+                              <p className="text-xs font-medium text-slate-800 truncate">{result.extracted_data.experience}</p>
+                            </div>
+                          </div>
+                        )}
+                        {result.extracted_data.contact_emails?.length > 0 && (
+                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                            <Mail className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
+                            <div className="min-w-0">
+                              <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">Contact</p>
+                              <p className="text-xs font-medium text-slate-800 truncate">
+                                {result.extracted_data.contact_emails.join(', ')}
+                              </p>
+                            </div>
+                          </div>
                         )}
                       </div>
-                    ) : (
-                      <p className="text-sm text-gray-500 italic">
-                        No readable job description text was found on this page.
-                      </p>
                     )}
                   </div>
+
+                  {viewMode === 'formatted' ? (
+                    <div className="space-y-4">
+                      {result.extracted_data.meta_description &&
+                        (!result.extracted_data.sections || result.extracted_data.sections.length === 0) && (
+                          <div className="p-4 rounded-xl bg-blue-50/50 border border-blue-100">
+                            <p className="text-xs uppercase tracking-wider text-blue-700 font-semibold mb-1">
+                              Summary
+                            </p>
+                            <p className="text-sm text-gray-700 leading-relaxed">
+                              {result.extracted_data.meta_description}
+                            </p>
+                          </div>
+                        )}
+
+                      {result.extracted_data.sections?.length > 0 ? (
+                        <>
+                          <div className="space-y-3">
+                            {(showAllSections
+                              ? result.extracted_data.sections
+                              : result.extracted_data.sections.slice(0, 4)
+                            ).map((section, idx) => (
+                              <div
+                                key={idx}
+                                className="p-4 rounded-xl bg-white border border-gray-200 shadow-sm space-y-2.5"
+                              >
+                                <div className="flex items-center gap-2 border-b border-gray-100 pb-2">
+                                  <ListChecks className="w-4 h-4 text-blue-600 shrink-0" />
+                                  <h5 className="font-semibold text-sm text-gray-900">{section.heading}</h5>
+                                </div>
+
+                                {section.paragraphs?.length > 0 && (
+                                  <div className="space-y-2">
+                                    {section.paragraphs.map((para, pIdx) => (
+                                      <p key={pIdx} className="text-sm text-gray-700 leading-relaxed">
+                                        {para}
+                                      </p>
+                                    ))}
+                                  </div>
+                                )}
+
+                                {section.bullets?.length > 0 && (
+                                  <ul className="space-y-1.5 pt-0.5">
+                                    {section.bullets.map((item, bIdx) => (
+                                      <li key={bIdx} className="flex items-start gap-2.5 text-sm text-gray-700 leading-relaxed">
+                                        <span className="w-1.5 h-1.5 rounded-full bg-blue-500 mt-2 shrink-0" />
+                                        <span>{item}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                )}
+                              </div>
+                            ))}
+                          </div>
+
+                          {result.extracted_data.sections.length > 4 && (
+                            <button
+                              type="button"
+                              onClick={() => setShowAllSections((prev) => !prev)}
+                              className="w-full py-2 rounded-lg border border-gray-200 bg-gray-50 hover:bg-gray-100 text-xs font-semibold text-blue-700 inline-flex items-center justify-center gap-1 transition"
+                            >
+                              {showAllSections ? (
+                                <>
+                                  Show fewer sections <ChevronUp className="w-4 h-4" />
+                                </>
+                              ) : (
+                                <>
+                                  Show {result.extracted_data.sections.length - 4} more sections{' '}
+                                  <ChevronDown className="w-4 h-4" />
+                                </>
+                              )}
+                            </button>
+                          )}
+                        </>
+                      ) : result.extracted_data.job_description ? (
+                        <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
+                          {result.extracted_data.job_description}
+                        </div>
+                      ) : (
+                        <p className="text-sm text-gray-500 italic">
+                          No readable job description text was found on this page.
+                        </p>
+                      )}
+                    </div>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                          Raw Extracted Page Text
+                        </p>
+                        {result.extracted_data.char_count > 0 && (
+                          <span className="text-xs text-gray-400">
+                            {result.extracted_data.char_count.toLocaleString()} characters
+                          </span>
+                        )}
+                      </div>
+                      <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs font-mono text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
+                        {result.extracted_data.job_description || 'No text extracted.'}
+                      </div>
+                    </div>
+                  )}
                 </div>
               ) : (
                 <p className="text-sm text-gray-500 italic">
