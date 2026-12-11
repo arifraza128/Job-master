@@ -9,7 +9,6 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "google-antigravity": "file:../../../../../AppData/Local/Programs/Antigravity IDE/resources/app/extensions/agy",
     "lucide-react": "^0.468.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
