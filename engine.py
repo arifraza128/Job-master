@@ -1,4 +1,5 @@
 import ipaddress
+import json
 import re
 import socket
 from urllib.parse import urlparse
@@ -122,20 +123,167 @@ class SecureURLFetcher:
                     }
 
             soup = BeautifulSoup(content, "html.parser")
-            for tag in soup(["script", "style", "noscript"]):
+
+            # Extract structured JobPosting JSON-LD before removing script tags
+            structured = self._extract_job_jsonld(soup)
+
+            # Extract page title & meta description
+            og_title = soup.find("meta", property="og:title")
+            title_tag = soup.find("title")
+            h1_tag = soup.find("h1")
+            page_title = (
+                structured.get("title")
+                or (og_title.get("content").strip() if og_title and og_title.get("content") else "")
+                or (h1_tag.get_text(" ", strip=True) if h1_tag else "")
+                or (title_tag.get_text(" ", strip=True) if title_tag else "")
+            )
+
+            meta_desc_tag = (
+                soup.find("meta", attrs={"name": "description"})
+                or soup.find("meta", property="og:description")
+            )
+            meta_description = (
+                meta_desc_tag.get("content").strip()
+                if meta_desc_tag and meta_desc_tag.get("content")
+                else ""
+            )
+
+            for tag in soup(["script", "style", "noscript", "svg", "iframe"]):
                 tag.decompose()
+
+            # Flat text for ML model
             text = soup.get_text(separator=" ", strip=True)
+
+            # Extract readable headings
+            headings = []
+            for h in soup.find_all(["h1", "h2", "h3"]):
+                h_text = re.sub(r"\s+", " ", h.get_text(" ", strip=True))
+                if h_text and len(h_text) > 2 and h_text not in headings:
+                    headings.append(h_text[:160])
+                if len(headings) >= 8:
+                    break
+
+            # Extract readable job description / main content
+            if structured.get("description"):
+                desc_soup = BeautifulSoup(structured["description"], "html.parser")
+                readable_text = self._clean_readable_text(desc_soup.get_text(separator="\n"))
+            else:
+                main_container = soup.find("main") or soup.find("article") or soup.body or soup
+                readable_text = self._clean_readable_text(main_container.get_text(separator="\n"))
+
+            extracted_data = {
+                "title": page_title or None,
+                "company": structured.get("company") or None,
+                "location": structured.get("location") or None,
+                "employment_type": structured.get("employment_type") or None,
+                "salary": structured.get("salary") or None,
+                "meta_description": meta_description or None,
+                "headings": headings,
+                "job_description": readable_text[:8000] if readable_text else "",
+                "char_count": len(readable_text),
+            }
 
             return {
                 "status": "success",
                 "message": "Page fetched and parsed successfully.",
                 "text": text,
                 "domain": urlparse(url).netloc,
+                "extracted_data": extracted_data,
             }
         except requests.exceptions.Timeout:
             return {"status": "error", "message": "Network timeout.", "text": "", "domain": urlparse(url).netloc}
         except Exception as e:
             return {"status": "error", "message": f"Fetch error: {e}", "text": "", "domain": urlparse(url).netloc}
+
+    @staticmethod
+    def _clean_readable_text(raw: str) -> str:
+        lines = [re.sub(r"[ \t]+", " ", line).strip() for line in raw.splitlines()]
+        lines = [line for line in lines if line]
+        return "\n".join(lines)
+
+    @staticmethod
+    def _extract_job_jsonld(soup: BeautifulSoup) -> dict:
+        info: dict = {}
+        for script in soup.find_all("script", attrs={"type": "application/ld+json"}):
+            raw = script.string or script.get_text()
+            if not raw:
+                continue
+            try:
+                data = json.loads(raw)
+            except Exception:
+                continue
+
+            candidates = []
+            if isinstance(data, list):
+                candidates.extend(data)
+            elif isinstance(data, dict):
+                if "@graph" in data and isinstance(data["@graph"], list):
+                    candidates.extend(data["@graph"])
+                candidates.append(data)
+
+            for item in candidates:
+                if not isinstance(item, dict):
+                    continue
+                item_type = item.get("@type", "")
+                if isinstance(item_type, list):
+                    is_job = any("JobPosting" in str(t) for t in item_type)
+                else:
+                    is_job = "JobPosting" in str(item_type)
+                if not is_job:
+                    continue
+
+                if item.get("title"):
+                    info["title"] = str(item["title"]).strip()
+                if item.get("description"):
+                    info["description"] = str(item["description"])
+                org = item.get("hiringOrganization")
+                if isinstance(org, dict) and org.get("name"):
+                    info["company"] = str(org["name"]).strip()
+                elif isinstance(org, str):
+                    info["company"] = org.strip()
+
+                emp = item.get("employmentType")
+                if isinstance(emp, list):
+                    info["employment_type"] = ", ".join(str(x) for x in emp if x)
+                elif emp:
+                    info["employment_type"] = str(emp).strip()
+
+                loc = item.get("jobLocation")
+                if isinstance(loc, list) and loc:
+                    loc = loc[0]
+                if isinstance(loc, dict):
+                    addr = loc.get("address")
+                    if isinstance(addr, dict):
+                        parts = [
+                            addr.get("addressLocality"),
+                            addr.get("addressRegion"),
+                            addr.get("addressCountry"),
+                        ]
+                        loc_str = ", ".join(str(p) for p in parts if p)
+                        if loc_str:
+                            info["location"] = loc_str
+                    elif isinstance(addr, str):
+                        info["location"] = addr.strip()
+                elif item.get("jobLocationType"):
+                    info["location"] = str(item["jobLocationType"]).strip()
+
+                salary = item.get("baseSalary")
+                if isinstance(salary, dict):
+                    val = salary.get("value")
+                    curr = salary.get("currency", "")
+                    if isinstance(val, dict):
+                        min_v = val.get("minValue")
+                        max_v = val.get("maxValue")
+                        single_v = val.get("value")
+                        unit = val.get("unitText", "")
+                        if min_v and max_v:
+                            info["salary"] = f"{curr} {min_v} - {max_v} {unit}".strip()
+                        elif single_v:
+                            info["salary"] = f"{curr} {single_v} {unit}".strip()
+                    elif val:
+                        info["salary"] = f"{curr} {val}".strip()
+                return info
+        return info
 
 
 class JobGuardDecisionEngine:
@@ -160,6 +308,7 @@ class JobGuardDecisionEngine:
             "explanation": "",
             "url_risk_prob": None,
             "job_risk_prob": None,
+            "extracted_data": fetch_result.get("extracted_data"),
         }
 
         # Always compute URL structural risk even if fetch fails

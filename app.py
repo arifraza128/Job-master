@@ -75,6 +75,18 @@ class AnalyzeRequest(BaseModel):
     url: HttpUrl
 
 
+class ExtractedPageData(BaseModel):
+    title: Optional[str] = None
+    company: Optional[str] = None
+    location: Optional[str] = None
+    employment_type: Optional[str] = None
+    salary: Optional[str] = None
+    meta_description: Optional[str] = None
+    headings: List[str] = []
+    job_description: str = ""
+    char_count: int = 0
+
+
 class AnalyzeResponse(BaseModel):
     url: str
     domain: str
@@ -87,6 +99,7 @@ class AnalyzeResponse(BaseModel):
     explanation: str
     url_risk_prob: Optional[float] = None
     job_risk_prob: Optional[float] = None
+    extracted_data: Optional[ExtractedPageData] = None
 
 
 class FeedbackRequest(BaseModel):
@@ -131,7 +144,10 @@ def analyze_url(request: AnalyzeRequest):
     result = engine.analyze_url(str(request.url))
 
     history = _read_json_list(HISTORY_PATH)
-    entry = {**result, "analyzed_at": datetime.now(timezone.utc).isoformat()}
+    history_entry = {k: v for k, v in result.items() if k != "extracted_data"}
+    if result.get("extracted_data") and result["extracted_data"].get("title"):
+        history_entry["page_title"] = result["extracted_data"]["title"]
+    entry = {**history_entry, "analyzed_at": datetime.now(timezone.utc).isoformat()}
     history.insert(0, entry)
     _write_json_list(HISTORY_PATH, history[:50])
 

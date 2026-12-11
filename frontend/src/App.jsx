@@ -9,6 +9,14 @@ import {
   CheckCircle2,
   XCircle,
   Clock,
+  FileText,
+  Building2,
+  MapPin,
+  Briefcase,
+  DollarSign,
+  ExternalLink,
+  ChevronDown,
+  ChevronUp,
 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
 
@@ -21,6 +29,7 @@ export default function App() {
   const [result, setResult] = useState(null);
   const [modelInfo, setModelInfo] = useState(null);
   const [history, setHistory] = useState([]);
+  const [showFullDescription, setShowFullDescription] = useState(false);
 
   const fetchMeta = async () => {
     try {
@@ -48,6 +57,7 @@ export default function App() {
     setLoading(true);
     setError(null);
     setResult(null);
+    setShowFullDescription(false);
 
     try {
       const res = await fetch(`${API_BASE}/api/analyze`, {
@@ -225,6 +235,145 @@ export default function App() {
                   {result.estimated_risk_percentage}%
                 </span>
               </div>
+            </div>
+
+            <div className="border-t pt-6 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-blue-600" />
+                  <h4 className="font-semibold text-lg text-gray-800">Extracted Page &amp; Job Data</h4>
+                </div>
+                <a
+                  href={result.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-xs text-blue-600 hover:underline inline-flex items-center gap-1"
+                >
+                  Open original link
+                  <ExternalLink className="w-3.5 h-3.5" />
+                </a>
+              </div>
+
+              {result.extracted_data ? (
+                <div className="space-y-4">
+                  {result.extracted_data.title && (
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                        Job / Page Title
+                      </p>
+                      <p className="text-base font-semibold text-gray-900 mt-0.5">
+                        {result.extracted_data.title}
+                      </p>
+                    </div>
+                  )}
+
+                  {(result.extracted_data.company ||
+                    result.extracted_data.location ||
+                    result.extracted_data.employment_type ||
+                    result.extracted_data.salary) && (
+                    <div className="flex flex-wrap gap-2 text-xs">
+                      {result.extracted_data.company && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-50 text-blue-800 border border-blue-200 font-medium">
+                          <Building2 className="w-3.5 h-3.5" />
+                          {result.extracted_data.company}
+                        </span>
+                      )}
+                      {result.extracted_data.location && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gray-100 text-gray-800 border border-gray-200 font-medium">
+                          <MapPin className="w-3.5 h-3.5" />
+                          {result.extracted_data.location}
+                        </span>
+                      )}
+                      {result.extracted_data.employment_type && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-purple-50 text-purple-800 border border-purple-200 font-medium">
+                          <Briefcase className="w-3.5 h-3.5" />
+                          {result.extracted_data.employment_type}
+                        </span>
+                      )}
+                      {result.extracted_data.salary && (
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-50 text-green-800 border border-green-200 font-medium">
+                          <DollarSign className="w-3.5 h-3.5" />
+                          {result.extracted_data.salary}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {result.extracted_data.meta_description && (
+                    <div className="p-3 rounded-lg bg-blue-50/60 border border-blue-100">
+                      <p className="text-xs uppercase tracking-wider text-blue-700 font-semibold mb-1">
+                        Summary
+                      </p>
+                      <p className="text-sm text-gray-700">{result.extracted_data.meta_description}</p>
+                    </div>
+                  )}
+
+                  {result.extracted_data.headings?.length > 0 && (
+                    <div>
+                      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-1.5">
+                        Key Sections Found
+                      </p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {result.extracted_data.headings.map((heading, idx) => (
+                          <span
+                            key={idx}
+                            className="text-xs px-2.5 py-1 rounded bg-gray-100 text-gray-700 border border-gray-200"
+                          >
+                            {heading}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+
+                  <div>
+                    <div className="flex items-center justify-between mb-1.5">
+                      <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
+                        Job Description / Extracted Content
+                      </p>
+                      {result.extracted_data.char_count > 0 && (
+                        <span className="text-xs text-gray-400">
+                          {result.extracted_data.char_count.toLocaleString()} characters
+                        </span>
+                      )}
+                    </div>
+                    {result.extracted_data.job_description ? (
+                      <div className="space-y-2">
+                        <div className="p-4 rounded-lg bg-gray-50 border border-gray-200 text-sm text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
+                          {showFullDescription || result.extracted_data.job_description.length <= 900
+                            ? result.extracted_data.job_description
+                            : `${result.extracted_data.job_description.slice(0, 900)}...`}
+                        </div>
+                        {result.extracted_data.job_description.length > 900 && (
+                          <button
+                            type="button"
+                            onClick={() => setShowFullDescription((prev) => !prev)}
+                            className="text-xs font-medium text-blue-600 hover:text-blue-800 inline-flex items-center gap-1"
+                          >
+                            {showFullDescription ? (
+                              <>
+                                Show less <ChevronUp className="w-3.5 h-3.5" />
+                              </>
+                            ) : (
+                              <>
+                                Show full extracted text <ChevronDown className="w-3.5 h-3.5" />
+                              </>
+                            )}
+                          </button>
+                        )}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-gray-500 italic">
+                        No readable job description text was found on this page.
+                      </p>
+                    )}
+                  </div>
+                </div>
+              ) : (
+                <p className="text-sm text-gray-500 italic">
+                  Could not extract page content because the website was unreachable or blocked automated requests.
+                </p>
+              )}
             </div>
           </div>
         )}
