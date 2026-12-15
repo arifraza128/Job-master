@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: jobguard-ai
+    runtime: docker
+    plan: free
+    branch: arif
+    healthCheckPath: /api/health

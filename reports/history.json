@@ -1,0 +1,34 @@
+[
+  {
+    "url": "https://candidateportal.ceipal.com/job-details/PYb3-wxwM9k4Bq_QxZL_mNPItXL4rW_yvxjtPMN52BI",
+    "domain": "candidateportal.ceipal.com",
+    "website_reachable": true,
+    "job_extraction_status": "Success",
+    "evidence_confidence": "MEDIUM",
+    "estimated_risk_percentage": 15.7,
+    "classification": "GREEN (LOW RISK)",
+    "detected_warnings": [
+      "Insufficient text found on page to analyze job description."
+    ],
+    "explanation": "No significant fraudulent indicators detected based on available evidence.",
+    "url_risk_prob": 0.157,
+    "job_risk_prob": null,
+    "analyzed_at": "2026-12-11T05:43:08.884312+00:00"
+  },
+  {
+    "url": "https://jobsearch.harman.com/en_US/careers/Error",
+    "domain": "jobsearch.harman.com",
+    "website_reachable": false,
+    "job_extraction_status": "Failed/No Text",
+    "evidence_confidence": "LOW",
+    "estimated_risk_percentage": 25.6,
+    "classification": "GREY (UNREACHABLE)",
+    "detected_warnings": [
+      "Fetch error: HTTPSConnectionPool(host='jobsearch.harman.com', port=443): Max retries exceeded with url: /en_US/careers/Error (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)')))"
+    ],
+    "explanation": "Unable to reach or securely parse the website. Risk estimate is based on URL structure only.",
+    "url_risk_prob": 0.2562,
+    "job_risk_prob": null,
+    "analyzed_at": "2026-12-11T05:41:59.242853+00:00"
+  }
+]
