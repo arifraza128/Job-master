@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: ai-resume-ats-analyzer
+    runtime: docker
+    branch: atsscorechecker
+    dockerfilePath: ./Dockerfile
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: DEFAULT_TRANSIENT
+        value: "true"
+      - key: RATE_LIMIT_PER_MINUTE
+        value: "60"
+      - key: DATABASE_URL
+        value: "sqlite:///./ats_analyzer.db"

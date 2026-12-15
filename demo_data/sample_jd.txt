@@ -1,0 +1,23 @@
+Senior Backend & ML Engineer (Python / FastAPI)
+
+About the Role
+We are looking for a Backend & Machine Learning Engineer with 3+ years of experience to design and maintain scalable APIs and production NLP/ML pipelines.
+
+Required Qualifications
+- 3+ years of software or ML engineering experience in Python.
+- Strong production experience with FastAPI and REST APIs.
+- Solid proficiency with PostgreSQL, SQL, and Docker.
+- Hands-on experience building ML pipelines with scikit-learn and pandas.
+- Experience deploying and operating services on Kubernetes.
+- Bachelor's degree in Computer Science or equivalent field.
+
+Preferred Qualifications
+- Familiarity with MLflow for experiment tracking and model registry.
+- Experience with LightGBM or gradient boosted models.
+- AWS or cloud certification.
+
+Key Responsibilities
+- Design, build, and optimize low-latency Python REST APIs and microservices.
+- Build reproducible ML evaluation and calibration pipelines.
+- Maintain automated CI/CD workflows and unit/integration test suites.
+- Monitor model drift, data quality, and service reliability.
