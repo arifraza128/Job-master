@@ -81,19 +81,13 @@ app.use(cors({
 // Rate limiting (disabled for development)
 // app.use(limiter); // Rate limiting disabled
 
-// Body parsing with size limits
+// Body parsing with size limits (supports base64 event images & profile pictures)
 app.use(express.json({
-    limit: '1mb', // Reduced from 10mb for security
-    verify: (req, res, buf) => {
-        // Additional security check
-        if (buf.length > 1024 * 1024) { // 1MB limit
-            throw new Error('Request body too large');
-        }
-    }
+    limit: '15mb'
 }));
 app.use(express.urlencoded({
     extended: true,
-    limit: '1mb' // Reduced from 10mb for security
+    limit: '15mb'
 }));
 
 // Input sanitization (removed - handled by express-validator)
@@ -167,9 +161,15 @@ app.get('/api/test-email', async (req, res) => {
 // Error handling middleware
 app.use((err, req, res, next) => {
     console.error('Error:', err);
-    res.status(500).json({
+    if (err.type === 'entity.too.large') {
+        return res.status(413).json({
+            success: false,
+            error: 'Uploaded image/payload is too large (max 15MB). Please choose a smaller image.'
+        });
+    }
+    res.status(err.status || 500).json({
         success: false,
-        error: 'Internal server error'
+        error: err.message || 'Internal server error'
     });
 });
 
