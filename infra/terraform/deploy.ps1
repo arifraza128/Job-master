@@ -50,11 +50,15 @@ while ($true) {
   }
 }
 
-Write-Host "`n=== Step 4/5: Starting all ECS Fargate services ===" -ForegroundColor Cyan
+Write-Host "`n=== Step 4/5: Starting / updating all ECS Fargate services ===" -ForegroundColor Cyan
 Push-Location $tfDir
 terraform apply -auto-approve -var="desired_count=1"
 $appUrl = terraform output -raw app_url
 Pop-Location
+
+foreach ($svc in @("job-master-prod-backend", "job-master-prod-jobguard", "job-master-prod-ats-analyzer")) {
+  aws ecs update-service --cluster $clusterName --service $svc --force-new-deployment --region $region | Out-Null
+}
 
 Write-Host "`n=== Step 5/5: Building Unified Frontend & deploying to S3 + CloudFront ===" -ForegroundColor Cyan
 Push-Location (Join-Path $repoDir "frontend")
