@@ -30,6 +30,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+
+@app.middleware("http")
+async def strip_jobguard_prefix(request, call_next):
+    if request.scope["path"].startswith("/jobguard-api"):
+        request.scope["path"] = "/api" + request.scope["path"][len("/jobguard-api"):]
+    return await call_next(request)
+
 engine: Optional[JobGuardDecisionEngine] = None
 
 

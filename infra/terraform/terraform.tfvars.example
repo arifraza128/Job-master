@@ -1,0 +1,21 @@
+# Copy this file to terraform.tfvars and adjust values as needed
+aws_region   = "ap-south-1"
+project_name = "job-master"
+environment  = "prod"
+
+# Optional: SMTP / Amazon SES credentials for OTP & password reset emails
+email_user     = ""
+email_password = ""
+
+# Fargate CPU/Memory defaults (CPU-only, no GPU needed)
+backend_cpu     = 512
+backend_memory  = 1024
+jobguard_cpu    = 512
+jobguard_memory = 1024
+ats_cpu         = 512
+ats_memory      = 1024
+mongodb_cpu     = 512
+mongodb_memory  = 1024
+
+# RDS PostgreSQL (Free Tier eligible)
+ats_db_instance_class = "db.t3.micro"

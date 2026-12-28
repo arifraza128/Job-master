@@ -1,0 +1,28 @@
+Alex Morgan (Synthetic Demo Candidate)
+alex.morgan.demo@example.invalid | +1-555-010-2026 | Austin, TX | github.com/alex-demo
+
+SUMMARY
+Backend and Machine Learning Engineer with 3+ years of experience building Python REST APIs, data pipelines, and CPU-efficient NLP services.
+
+EXPERIENCE
+Software Engineer | Northstar Analytics (Synthetic) | Jan 2024 - Present
+- Built FastAPI microservices serving 120 requests/sec with PostgreSQL and Docker, reducing p95 latency by 35%.
+- Designed scikit-learn text classification pipelines with grouped cross-validation and isotonic calibration.
+- Automated CI/CD test suites using GitHub Actions and pytest, raising test coverage from 52% to 88%.
+
+Junior Data Engineer | Clearpath Systems (Synthetic) | Jun 2022 - Dec 2023
+- Developed Python ETL scripts in pandas processing 250,000 daily records with automated schema validation.
+- Collaborated with product teams to build SQL reporting tables and monitor data quality drift.
+
+PROJECTS
+Resume Information Extractor | Python, PyMuPDF, FastAPI
+- Implemented deterministic section and date parsing for PDF and DOCX documents with character-level evidence spans.
+
+EDUCATION
+B.S. in Computer Science | State Technical University (Synthetic) | 2018 - 2022
+
+SKILLS
+Python, FastAPI, PostgreSQL, SQL, Docker, scikit-learn, pandas, Git, GitHub Actions, REST APIs, pytest
+
+CERTIFICATIONS
+AWS Certified Cloud Practitioner (2024)

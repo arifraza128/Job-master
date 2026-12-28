@@ -1,0 +1,42 @@
+{
+  "generated_at_utc": "2026-12-12T14:56:35.468993+00:00",
+  "mode": "local_csv",
+  "datasets": [
+    {
+      "dataset_name": "local_csv_domain (ml/data/raw)",
+      "total_rows_raw": 40000,
+      "rows_after_cleaning": 40000,
+      "dropped_empty": 0,
+      "dropped_duplicates": 0,
+      "pii_rows_detected": 0,
+      "label_distribution": {
+        "1": 25864,
+        "0": 14136
+      },
+      "unique_resume_groups": 8740,
+      "schema_mapping": {
+        "resume_text": "resume_text",
+        "jd_text": "jd_text",
+        "label": "label"
+      }
+    },
+    {
+      "dataset_name": "local_csv_matches (ml/data/raw)",
+      "total_rows_raw": 3000,
+      "rows_after_cleaning": 3000,
+      "dropped_empty": 0,
+      "dropped_duplicates": 0,
+      "pii_rows_detected": 0,
+      "label_distribution": {
+        "1": 1760,
+        "0": 1240
+      },
+      "unique_resume_groups": 2461,
+      "schema_mapping": {
+        "resume_text": "resume_text",
+        "jd_text": "jd_text",
+        "label": "label"
+      }
+    }
+  ]
+}
