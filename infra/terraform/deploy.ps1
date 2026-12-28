@@ -1,50 +1,54 @@
 <#
 .SYNOPSIS
-  End-to-end 100% AWS deployment for Job Master (Frontend + Node Backend + MongoDB + JobGuard AI + ATS Analyzer + RDS).
-.REQUIREMENTS
-  - AWS CLI v2 configured (`aws configure`)
-  - Terraform >= 1.5
-  - Docker Desktop running
-  - Node.js >= 18
+  100% Cloud-Native AWS deployment for Job Master (NO local Docker required!).
+  Uses Terraform + AWS CodeBuild (builds all 3 Docker images in the cloud) + ECS Fargate + RDS + EFS + S3 + CloudFront.
 #>
 $ErrorActionPreference = "Stop"
 
 $tfDir   = Split-Path -Parent $MyInvocation.MyCommand.Path
-$repoDir = Resolve-Path (Join-Path $tfDir "..\..")
+$repoDir = (Resolve-Path (Join-Path $tfDir "..\..")).Path
 
-Write-Host "=== Step 1/5: Provisioning base AWS infrastructure (VPC, ECR, S3, CloudFront, RDS, EFS, ALB, ECS) ===" -ForegroundColor Cyan
+Write-Host "=== Step 1/5: Provisioning AWS infrastructure (VPC, ECR, CodeBuild, S3, CloudFront, RDS, EFS, ALB, ECS) ===" -ForegroundColor Cyan
 Push-Location $tfDir
 terraform init
 terraform apply -auto-approve -var="desired_count=0"
 
-$region       = terraform output -raw aws_region
-$frontendBkt  = terraform output -raw frontend_s3_bucket
-$cfDistId     = terraform output -raw cloudfront_distribution_id
-$clusterName  = terraform output -raw ecs_cluster_name
-$ecrJson      = terraform output -json ecr_repository_urls | ConvertFrom-Json
-$backendRepo  = $ecrJson.backend
-$jobguardRepo = $ecrJson.jobguard
-$atsRepo      = $ecrJson."ats-analyzer"
-$registryHost = ($backendRepo -split "/")[0]
+$region         = terraform output -raw aws_region
+$frontendBkt    = terraform output -raw frontend_s3_bucket
+$artifactsBkt   = terraform output -raw artifacts_s3_bucket
+$cfDistId       = terraform output -raw cloudfront_distribution_id
+$clusterName    = terraform output -raw ecs_cluster_name
+$codebuildProj  = terraform output -raw codebuild_project_name
 Pop-Location
 
-Write-Host "`n=== Step 2/5: Logging into Amazon ECR ($registryHost) ===" -ForegroundColor Cyan
-aws ecr get-login-password --region $region | docker login --username AWS --password-stdin $registryHost
+Write-Host "`n=== Step 2/5: Packaging backend & AI source code and uploading to S3 for AWS CodeBuild ===" -ForegroundColor Cyan
+$zipPath = Join-Path $env:TEMP "job-master-codebuild-source.zip"
+if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 
-Write-Host "`n=== Step 3/5: Building & pushing all 3 Docker images to ECR ===" -ForegroundColor Cyan
 Push-Location $repoDir
+# Use git archive so node_modules, .git, .terraform, and dist are automatically excluded!
+git archive --format=zip -o $zipPath HEAD
+aws s3 cp $zipPath "s3://${artifactsBkt}/codebuild/source.zip" --region $region
+Remove-Item $zipPath -Force
+Pop-Location
 
-Write-Host "-> Building & pushing Job Master Node Backend..." -ForegroundColor Yellow
-docker build -t "${backendRepo}:latest" ./backend
-docker push "${backendRepo}:latest"
+Write-Host "`n=== Step 3/5: Building & pushing all 3 Docker images in AWS CodeBuild (no local Docker needed) ===" -ForegroundColor Cyan
+$buildId = aws codebuild start-build --project-name $codebuildProj --region $region --query "build.id" --output text
+Write-Host "Started CodeBuild job: $buildId" -ForegroundColor Yellow
 
-Write-Host "-> Building & pushing JobGuard AI..." -ForegroundColor Yellow
-docker build -f ./Dockerfile.jobguard -t "${jobguardRepo}:latest" .
-docker push "${jobguardRepo}:latest"
-
-Write-Host "-> Building & pushing AI Resume ATS Analyzer..." -ForegroundColor Yellow
-docker build -f ./services/ats_analyzer/Dockerfile -t "${atsRepo}:latest" ./services/ats_analyzer
-docker push "${atsRepo}:latest"
+while ($true) {
+  Start-Sleep -Seconds 15
+  $status = aws codebuild batch-get-builds --ids $buildId --region $region --query "builds[0].buildStatus" --output text
+  $phase  = aws codebuild batch-get-builds --ids $buildId --region $region --query "builds[0].currentPhase" --output text
+  Write-Host "  [CodeBuild] Status: $status | Phase: $phase" -ForegroundColor Gray
+  if ($status -eq "SUCCEEDED") {
+    Write-Host "All 3 Docker images built and pushed to ECR!" -ForegroundColor Green
+    break
+  }
+  if ($status -ne "IN_PROGRESS") {
+    throw "CodeBuild failed with status: $status. Check AWS Console -> CodeBuild -> $codebuildProj for logs."
+  }
+}
 
 Write-Host "`n=== Step 4/5: Starting all ECS Fargate services ===" -ForegroundColor Cyan
 Push-Location $tfDir
@@ -59,10 +63,9 @@ npm run build
 aws s3 sync ./dist "s3://${frontendBkt}" --delete --region $region
 aws cloudfront create-invalidation --distribution-id $cfDistId --paths "/*" | Out-Null
 Pop-Location
-Pop-Location
 
 Write-Host "`n================================================================" -ForegroundColor Green
 Write-Host " Deployment Complete! Your 100% AWS Unified Portal is live at:" -ForegroundColor Green
 Write-Host "   $appUrl" -ForegroundColor White
 Write-Host "================================================================" -ForegroundColor Green
-Write-Host "Note: ECS Fargate tasks may take 1-2 minutes to pass ALB health checks on first boot." -ForegroundColor Gray
+Write-Host "Note: Wait ~2 minutes for ECS Fargate tasks to pass ALB health checks." -ForegroundColor Gray

@@ -42,3 +42,8 @@ output "aws_region" {
   description = "Deployed AWS region"
   value       = var.aws_region
 }
+
+output "codebuild_project_name" {
+  description = "AWS CodeBuild project that builds and pushes all 3 Docker images to ECR"
+  value       = aws_codebuild_project.images.name
+}
