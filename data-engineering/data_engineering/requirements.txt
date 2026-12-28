@@ -1,0 +1,4 @@
+# Optional service adapters. Local CSV/JSON and synthetic generation use the Python standard library.
+pydantic>=2.7,<3
+pymongo>=4.6,<5
+boto3>=1.34,<2
