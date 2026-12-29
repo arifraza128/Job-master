@@ -1,7 +1,10 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { X, Briefcase, Trophy, Award, Calendar, FileText, User, FileSearch } from 'lucide-react';
+import { useAuth } from '../contexts/AuthContext';
+import { useSideMenu } from '../contexts/SideMenuContext';
+import { problemStatementsApi } from '../services/api';
 
 interface SideMenuProps {
   isOpen: boolean;
@@ -43,7 +46,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
         animate={{ x: 0 }}
         exit={{ x: -300 }}
         transition={{ type: "spring", damping: 30, stiffness: 300 }}
-        className="relative w-80 bg-[#fffff9]  shadow-2xl h-full overflow-y-auto"
+        className="relative z-10 w-80 bg-[#fffff9] shadow-2xl h-full overflow-y-auto"
       >
         {/* Header */}
         <div className="sticky top-0 bg-[#fffff9]  border-b border-gray-200  p-3 flex items-center justify-between">
@@ -166,7 +169,65 @@ const SideMenu: React.FC<SideMenuProps> = ({
           </button>
         </div>
       </motion.div>
+
+      {/* Backdrop - click outside to close */}
+      <div
+        className="flex-1 bg-black/30 backdrop-blur-[1px]"
+        onClick={onClose}
+      />
     </div>
+  );
+};
+
+export const GlobalStudentSideMenu: React.FC = () => {
+  const { user, jobs, competitions, certifications, events } = useAuth();
+  const { isSideMenuOpen, setIsSideMenuOpen } = useSideMenu();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [problemStatementsCount, setProblemStatementsCount] = useState(0);
+
+  useEffect(() => {
+    if (user?.role !== 'student') return;
+    let active = true;
+    problemStatementsApi
+      .getAll()
+      .then((res) => {
+        if (active && res.success && Array.isArray(res.data)) {
+          setProblemStatementsCount(res.data.length);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [user?.role, isSideMenuOpen]);
+
+  if (user?.role !== 'student') return null;
+
+  const params = new URLSearchParams(location.search);
+  const tabParam = params.get('tab');
+  const validTabs = ['jobs', 'competitions', 'certifications', 'events', 'problem-statements'] as const;
+  const activeTab: (typeof validTabs)[number] =
+    location.pathname === '/dashboard' && tabParam && (validTabs as readonly string[]).includes(tabParam)
+      ? (tabParam as (typeof validTabs)[number])
+      : 'jobs';
+
+  const handleTabChange = (tab: (typeof validTabs)[number]) => {
+    navigate(`/dashboard?tab=${tab}`);
+  };
+
+  return (
+    <SideMenu
+      isOpen={isSideMenuOpen}
+      activeTab={activeTab}
+      jobsCount={jobs.length}
+      competitionsCount={competitions.length}
+      certificationsCount={certifications.length}
+      eventsCount={events.length}
+      problemStatementsCount={problemStatementsCount}
+      onClose={() => setIsSideMenuOpen(false)}
+      onTabChange={handleTabChange}
+    />
   );
 };
 

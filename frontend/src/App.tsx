@@ -9,6 +9,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { SideMenuProvider } from './contexts/SideMenuContext';
 
 import SmartNavbar from './components/SmartNavbar';
+import { GlobalStudentSideMenu } from './components/SideMenu';
 import LandingPage from './pages/LandingPage';
 import StudentSignup from './pages/StudentSignup';
 import StudentLogin from './pages/StudentLogin';
@@ -142,6 +143,7 @@ const AppContent: React.FC = () => {
       <Router>
         <SideMenuProvider>
         <SmartNavbar />
+        <GlobalStudentSideMenu />
         <Routes>
           <Route 
             path="/" 

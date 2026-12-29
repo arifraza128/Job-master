@@ -10,11 +10,9 @@ import EventCard from '../components/EventCard';
 import ProblemStatementCard from '../components/ProblemStatementCard';
 import { SkeletonJobCard } from '../components/LoadingComponents';
 import SimpleFooter from '../components/SimpleFooter';
-import SideMenu from '../components/SideMenu';
 import Pagination from '../components/Pagination';
 import Chatbot from '../components/Chatbot';
 import { useAuth } from '../contexts/AuthContext';
-import { useSideMenu } from '../contexts/SideMenuContext';
 import { problemStatementsApi } from '../services/api';
 
 const StudentDashboard: React.FC = () => {
@@ -27,7 +25,6 @@ const StudentDashboard: React.FC = () => {
   const [selectedCertificationType, setSelectedCertificationType] = useState<'all' | 'technical' | 'professional' | 'academic' | 'industry' | 'skill-based'>('all');
   const [selectedLocation, setSelectedLocation] = useState<'all' | 'remote' | 'onsite'>('all');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
-  const { isSideMenuOpen, setIsSideMenuOpen } = useSideMenu();
 
   // Problem statements state
   const [problemStatements, setProblemStatements] = useState<any[]>([]);
@@ -795,19 +792,6 @@ const StudentDashboard: React.FC = () => {
           </motion.div>
         </div>
       </div>
-
-      {/* Side Menu */}
-      <SideMenu
-        isOpen={isSideMenuOpen}
-        activeTab={activeTab}
-        jobsCount={jobs.length}
-        competitionsCount={competitions.length}
-        certificationsCount={certifications.length}
-        eventsCount={events.length}
-        problemStatementsCount={problemStatements.length}
-        onClose={() => setIsSideMenuOpen(false)}
-        onTabChange={handleTabChange}
-      />
 
       <Chatbot />
       <SimpleFooter />
