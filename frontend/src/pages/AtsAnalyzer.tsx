@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
+import { API_CONFIG } from '../config/api';
 import SimpleFooter from '../components/SimpleFooter';
 import type { AnalysisResponse, DeleteResponse, GenerateResponse } from '../types/ats';
 
@@ -86,6 +87,54 @@ const AtsAnalyzer: React.FC = () => {
   const [outputFormat, setOutputFormat] = useState<'latex' | 'docx' | 'pdf'>('latex');
   const [generated, setGenerated] = useState<GenerateResponse | null>(null);
   const [deleteResult, setDeleteResult] = useState<DeleteResponse | null>(null);
+  const [bulletInput, setBulletInput] = useState('');
+  const [bulletLoading, setBulletLoading] = useState(false);
+  const [bulletResult, setBulletResult] = useState<{
+    provider: string;
+    promptVersion: string;
+    rewritten_bullets: string[];
+    matched_keywords: string[];
+    tip: string;
+  } | null>(null);
+
+  const runGeminiBulletOptimizer = async () => {
+    if (!bulletInput.trim() || !jdText.trim()) {
+      toast.error('Enter at least one resume bullet and ensure a Job Description is loaded.');
+      return;
+    }
+    setBulletLoading(true);
+    try {
+      const resp = await fetch(`${API_CONFIG.BASE_URL}/ai/optimize-bullets`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          bullets: bulletInput,
+          jobDescription: jdText,
+          promptVersion: 'v2_optimized',
+        }),
+      });
+      const json = await resp.json();
+      if (!resp.ok || !json.success) {
+        throw new Error(json.error || 'Gemini optimization failed');
+      }
+      setBulletResult({
+        provider: json.provider,
+        promptVersion: json.promptVersion,
+        rewritten_bullets: json.data.rewritten_bullets || [],
+        matched_keywords: json.data.matched_keywords || [],
+        tip: json.data.tip || '',
+      });
+      toast.success(
+        json.provider === 'gemini'
+          ? 'Rewritten with Gemini AI (v2 Prompt)!'
+          : 'Rewritten (configure GEMINI_API_KEY for live Gemini AI)'
+      );
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Failed to optimize bullets');
+    } finally {
+      setBulletLoading(false);
+    }
+  };
 
   useEffect(() => {
     if (navState?.jdText) {
@@ -623,6 +672,73 @@ const AtsAnalyzer: React.FC = () => {
               )}
             </div>
 
+            {/* Gemini Gen AI Truthful Bullet Optimizer */}
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-indigo-600" />
+                  <h3 className="font-semibold text-gray-900">
+                    Gemini Gen AI — Truthful Bullet Optimizer
+                  </h3>
+                </div>
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium">
+                  Prompt v2 (Anti-Hallucination)
+                </span>
+              </div>
+              <p className="text-xs text-gray-600">
+                Paste 1–3 resume bullet points below. Gemini rewrites them in XYZ impact format aligned with your target JD without fabricating experience.
+              </p>
+              <textarea
+                rows={3}
+                value={bulletInput}
+                onChange={(e) => setBulletInput(e.target.value)}
+                placeholder="e.g. Built backend APIs in Python and deployed containers on AWS."
+                className="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button
+                type="button"
+                disabled={bulletLoading || !bulletInput.trim()}
+                onClick={runGeminiBulletOptimizer}
+                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 transition disabled:opacity-50"
+              >
+                {bulletLoading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Sparkles className="w-4 h-4" />
+                )}
+                Rewrite with Gemini AI
+              </button>
+
+              {bulletResult && (
+                <div className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs text-indigo-700 font-semibold">
+                    <span>Optimized Bullets ({bulletResult.provider.toUpperCase()})</span>
+                    <span>{bulletResult.promptVersion}</span>
+                  </div>
+                  <ul className="list-disc list-inside text-sm text-gray-800 space-y-1">
+                    {bulletResult.rewritten_bullets.map((b, i) => (
+                      <li key={i}>{b}</li>
+                    ))}
+                  </ul>
+                  {bulletResult.matched_keywords.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {bulletResult.matched_keywords.map((kw, i) => (
+                        <span
+                          key={i}
+                          className="text-[11px] px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-700 font-medium"
+                        >
+                          {kw}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {bulletResult.tip && (
+                    <p className="text-xs text-gray-600 italic">Tip: {bulletResult.tip}</p>
+                  )}
+                </div>
+              )}
+            </div>
+
             {analysis.skills_to_develop_or_confirm.length > 0 && (
               <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-3">
                 <h3 className="font-semibold text-gray-900">Skills to Develop or Confirm</h3>
@@ -663,7 +779,74 @@ const AtsAnalyzer: React.FC = () => {
               </div>
             ) : (
               <>
-                {analysis.skills_to_develop_or_confirm.length > 0 && (
+                {/* Gemini Gen AI Truthful Bullet Optimizer */}
+            <div className="bg-white p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-5 h-5 text-indigo-600" />
+                  <h3 className="font-semibold text-gray-900">
+                    Gemini Gen AI — Truthful Bullet Optimizer
+                  </h3>
+                </div>
+                <span className="text-xs px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-medium">
+                  Prompt v2 (Anti-Hallucination)
+                </span>
+              </div>
+              <p className="text-xs text-gray-600">
+                Paste 1–3 resume bullet points below. Gemini rewrites them in XYZ impact format aligned with your target JD without fabricating experience.
+              </p>
+              <textarea
+                rows={3}
+                value={bulletInput}
+                onChange={(e) => setBulletInput(e.target.value)}
+                placeholder="e.g. Built backend APIs in Python and deployed containers on AWS."
+                className="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <button
+                type="button"
+                disabled={bulletLoading || !bulletInput.trim()}
+                onClick={runGeminiBulletOptimizer}
+                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold inline-flex items-center gap-2 transition disabled:opacity-50"
+              >
+                {bulletLoading ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : (
+                  <Sparkles className="w-4 h-4" />
+                )}
+                Rewrite with Gemini AI
+              </button>
+
+              {bulletResult && (
+                <div className="p-4 rounded-xl bg-indigo-50/50 border border-indigo-200 space-y-2.5">
+                  <div className="flex items-center justify-between text-xs text-indigo-700 font-semibold">
+                    <span>Optimized Bullets ({bulletResult.provider.toUpperCase()})</span>
+                    <span>{bulletResult.promptVersion}</span>
+                  </div>
+                  <ul className="list-disc list-inside text-sm text-gray-800 space-y-1">
+                    {bulletResult.rewritten_bullets.map((b, i) => (
+                      <li key={i}>{b}</li>
+                    ))}
+                  </ul>
+                  {bulletResult.matched_keywords.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 pt-1">
+                      {bulletResult.matched_keywords.map((kw, i) => (
+                        <span
+                          key={i}
+                          className="text-[11px] px-2 py-0.5 rounded bg-white border border-indigo-200 text-indigo-700 font-medium"
+                        >
+                          {kw}
+                        </span>
+                      ))}
+                    </div>
+                  )}
+                  {bulletResult.tip && (
+                    <p className="text-xs text-gray-600 italic">Tip: {bulletResult.tip}</p>
+                  )}
+                </div>
+              )}
+            </div>
+
+            {analysis.skills_to_develop_or_confirm.length > 0 && (
                   <div>
                     <p className="text-xs font-semibold uppercase text-gray-500 mb-2">
                       Confirm Missing JD Skills You Actually Have

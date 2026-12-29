@@ -7,6 +7,9 @@ environment  = "prod"
 email_user     = ""
 email_password = ""
 
+# Optional: Google Gemini API Key (https://aistudio.google.com/apikey) for Gen AI Chatbot & Resume Optimizer
+gemini_api_key = ""
+
 # Fargate CPU/Memory defaults (CPU-only, no GPU needed)
 backend_cpu     = 512
 backend_memory  = 1024

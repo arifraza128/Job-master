@@ -22,6 +22,7 @@ resource "aws_secretsmanager_secret_version" "app_secrets" {
     ATS_DATABASE_URL = "postgresql+psycopg://${var.ats_db_username}:${urlencode(random_password.ats_db_password.result)}@${aws_db_instance.ats_postgres.endpoint}/${var.ats_db_name}"
     EMAIL_USER       = var.email_user
     EMAIL_PASSWORD   = var.email_password
+    GEMINI_API_KEY   = var.gemini_api_key
   })
 }
 

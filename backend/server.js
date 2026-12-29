@@ -116,6 +116,7 @@ app.use('/api/saved-jobs', checkDatabase, require('./routes/savedJobs'));
 app.use('/api/applied-jobs', checkDatabase, require('./routes/appliedJobs'));
 app.use('/api/problem-statements', checkDatabase, require('./routes/problemStatements'));
 app.use('/api/contact', require('./routes/contact'));
+app.use('/api/ai', require('./routes/ai'));
 
 // Health check endpoint
 app.get('/api/health', (req, res) => {

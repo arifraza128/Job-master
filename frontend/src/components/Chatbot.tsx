@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
+import { API_CONFIG } from '../config/api';
 
 const responses: { [key: string]: string } = {
     // General
@@ -146,8 +147,10 @@ const responses: { [key: string]: string } = {
 const Chatbot: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [message, setMessage] = useState('');
+    const [isTyping, setIsTyping] = useState(false);
+    const [aiProvider, setAiProvider] = useState<'gemini' | 'fallback'>('gemini');
     const [chatHistory, setChatHistory] = useState([
-        { role: 'assistant', text: 'Hello! I am JM Assistant. Ask me anything about jobs, competitions, or our platform!' }
+        { role: 'assistant', text: 'Hello! I am Job Master AI (powered by Gemini). Ask me anything about jobs, ATS resume tips, verifying job links, or competitions!' }
     ]);
     const chatEndRef = useRef<HTMLDivElement>(null);
 
@@ -157,7 +160,7 @@ const Chatbot: React.FC = () => {
 
     useEffect(() => {
         scrollToBottom();
-    }, [chatHistory]);
+    }, [chatHistory, isTyping]);
 
     const getResponse = (input: string) => {
         const lowInput = input.toLowerCase();
@@ -169,23 +172,47 @@ const Chatbot: React.FC = () => {
             }
         }
 
-        return "I'm not exactly sure about that. Try asking about 'jobs', 'competitions', 'resume maker', or 'how it works'.";
+        return "I'm not exactly sure about that. Try asking about 'jobs', 'competitions', 'ATS Analyzer', 'Job Scanner', or 'how it works'.";
     };
 
-    const handleSend = () => {
-        if (!message.trim()) return;
+    const handleSend = async () => {
+        if (!message.trim() || isTyping) return;
 
-        const userMessage = { role: 'user', text: message };
+        const currentInput = message.trim();
+        const userMessage = { role: 'user', text: currentInput };
         const newHistory = [...chatHistory, userMessage];
         setChatHistory(newHistory);
-        const currentInput = message;
         setMessage('');
+        setIsTyping(true);
 
-        // Simulated AI response
-        setTimeout(() => {
-            const botReply = getResponse(currentInput);
-            setChatHistory(prev => [...prev, { role: 'assistant', text: botReply }]);
-        }, 800);
+        try {
+            const res = await fetch(`${API_CONFIG.BASE_URL}/ai/chat`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    message: currentInput,
+                    history: newHistory.slice(-4).map((m) => ({
+                        sender: m.role === 'user' ? 'user' : 'assistant',
+                        text: m.text,
+                    })),
+                    promptVersion: 'v2_optimized',
+                }),
+            });
+
+            const data = await res.json();
+            if (res.ok && data.success && data.reply) {
+                setAiProvider('gemini');
+                setChatHistory(prev => [...prev, { role: 'assistant', text: data.reply }]);
+            } else {
+                setAiProvider('fallback');
+                setChatHistory(prev => [...prev, { role: 'assistant', text: getResponse(currentInput) }]);
+            }
+        } catch {
+            setAiProvider('fallback');
+            setChatHistory(prev => [...prev, { role: 'assistant', text: getResponse(currentInput) }]);
+        } finally {
+            setIsTyping(false);
+        }
     };
 
     return (
@@ -206,10 +233,16 @@ const Chatbot: React.FC = () => {
                                     <Bot className="w-6 h-6" />
                                 </div>
                                 <div>
-                                    <h3 className="font-bold text-lg">JM Assistant</h3>
+                                    <h3 className="font-bold text-lg">Job Master AI</h3>
                                     <div className="flex items-center space-x-1">
                                         <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse" />
-                                        <p className="text-xs text-blue-100">Online | Always active</p>
+                                        <p className="text-xs text-blue-100">
+                                            {isTyping
+                                                ? 'Gemini AI is thinking...'
+                                                : aiProvider === 'gemini'
+                                                ? 'Powered by Gemini AI (v2 Prompt)'
+                                                : 'Online | Local Assistant'}
+                                        </p>
                                     </div>
                                 </div>
                             </div>

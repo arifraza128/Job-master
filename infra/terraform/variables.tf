@@ -111,6 +111,13 @@ variable "email_password" {
   sensitive   = true
 }
 
+variable "gemini_api_key" {
+  description = "Google Gemini API key for Gen AI Chatbot & Resume Bullet Optimizer (optional)"
+  type        = string
+  default     = ""
+  sensitive   = true
+}
+
 variable "desired_count" {
   description = "Number of running tasks per application service (set 0 during initial ECR push if desired, then 1)"
   type        = number

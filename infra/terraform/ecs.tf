@@ -182,7 +182,8 @@ resource "aws_ecs_task_definition" "backend" {
     secrets = [
       { name = "JWT_SECRET", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:JWT_SECRET::" },
       { name = "EMAIL_USER", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:EMAIL_USER::" },
-      { name = "EMAIL_PASSWORD", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:EMAIL_PASSWORD::" }
+      { name = "EMAIL_PASSWORD", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:EMAIL_PASSWORD::" },
+      { name = "GEMINI_API_KEY", valueFrom = "${aws_secretsmanager_secret.app_secrets.arn}:GEMINI_API_KEY::" }
     ]
     logConfiguration = {
       logDriver = "awslogs"
