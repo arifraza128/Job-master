@@ -17,8 +17,7 @@ import {
   Search,
   Trash2,
   CheckCircle,
-  FileSearch,
-  Scan
+  FileSearch
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSideMenu } from '../contexts/SideMenuContext';
@@ -194,17 +193,6 @@ const StudentNavbar: React.FC = () => {
               >
                 <FileSearch className="w-5 h-5 text-black" />
                 <span>ATS Analyzer</span>
-              </Link>
-              <Link
-                to="/job-scanner"
-                className={`relative px-4 py-2 rounded-xl transition-all duration-300 flex items-center space-x-2 ${
-                  isActive('/job-scanner') 
-                    ? 'bg-blue-100 text-blue-700 shadow-lg border border-blue-200' 
-                    : 'text-black hover:bg-[#fffff9] hover:text-gray-900 border border-transparent hover:border-gray-200'
-                }`}
-              >
-                <Scan className="w-5 h-5 text-black" />
-                <span>Job Scanner</span>
               </Link>
             </div>
           </div>
@@ -526,20 +514,6 @@ const StudentNavbar: React.FC = () => {
                   <div className="flex items-center space-x-2">
                     <FileSearch className="w-5 h-5 text-black" />
                     <span>ATS Analyzer</span>
-                  </div>
-                </Link>
-                <Link
-                  to="/job-scanner"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`block px-3 py-2 rounded-xl transition-all ${
-                    isActive('/job-scanner') 
-                      ? 'bg-blue-100 text-blue-700 border border-blue-200' 
-                      : 'text-gray-700 hover:bg-[#fffff9] border border-transparent hover:border-gray-200'
-                  }`}
-                >
-                  <div className="flex items-center space-x-2">
-                    <Scan className="w-5 h-5 text-black" />
-                    <span>Job Scanner</span>
                   </div>
                 </Link>
               </div>

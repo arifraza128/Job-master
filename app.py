@@ -107,10 +107,11 @@ class ExtractedPageData(BaseModel):
 class AnalyzeResponse(BaseModel):
     url: str
     domain: str
+    is_job_posting: bool = True
     website_reachable: bool
     job_extraction_status: str
     evidence_confidence: str
-    estimated_risk_percentage: float
+    estimated_risk_percentage: Optional[float] = None
     classification: str
     detected_warnings: List[str]
     explanation: str

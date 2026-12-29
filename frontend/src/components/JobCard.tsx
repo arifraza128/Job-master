@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { MapPin, Bookmark, ExternalLink, Building,Briefcase, Calendar, IndianRupee, X, CheckCircle, AlertTriangle, Clock, XCircle, FileSearch, Shield } from 'lucide-react';
+import { MapPin, Bookmark, ExternalLink, Building,Briefcase, Calendar, IndianRupee, X, CheckCircle, AlertTriangle, Clock, XCircle, FileSearch } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import toast from 'react-hot-toast';
 
@@ -415,22 +415,6 @@ const JobCard: React.FC<JobCardProps> = ({ job, index = 0, savedJobId, isFromSav
             <FileSearch className="w-3.5 h-3.5" />
             <span>ATS Match</span>
           </button>
-
-          {job.applyLink && (
-            <button
-              type="button"
-              onClick={() =>
-                navigate('/job-scanner', {
-                  state: { url: job.applyLink },
-                })
-              }
-              title="Verify this job link with JobGuard AI"
-              className="py-1.5 px-2.5 rounded-md text-xs font-semibold bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 transition flex items-center gap-1"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              <span>Scan Link</span>
-            </button>
-          )}
         </div>
         
         {/* Additional deadline info below button */}

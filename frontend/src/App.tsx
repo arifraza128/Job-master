@@ -242,7 +242,7 @@ const AppContent: React.FC = () => {
           <Route
             path="/job-scanner"
             element={
-              <ProtectedRoute>
+              <ProtectedRoute requiredRole="admin">
                 <JobScanner />
               </ProtectedRoute>
             }

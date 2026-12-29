@@ -23,7 +23,7 @@ test('Single-Origin API Config: no hardcoded localhost:5000 in frontend config/s
   assert.ok(!configApi.includes("BASE_URL: 'http://localhost:5000/api'"));
 });
 
-test('Admin & Student Navbars link internally to /job-scanner and /ats-analyzer (no legacy Render URLs)', () => {
+test('Admin & Student Navbars: Job Scanner is Admin-only, ATS Analyzer is in both (no legacy Render URLs)', () => {
   const adminNav = read('src/components/AdminNavbar.tsx');
   const studentNav = read('src/components/StudentNavbar.tsx');
   const sideMenu = read('src/components/SideMenu.tsx');
@@ -32,11 +32,11 @@ test('Admin & Student Navbars link internally to /job-scanner and /ats-analyzer 
   assert.ok(adminNav.includes('to="/ats-analyzer"'));
   assert.ok(!adminNav.includes('job-master-5xus.onrender.com'));
 
-  assert.ok(studentNav.includes('to="/job-scanner"'));
+  assert.ok(!studentNav.includes('to="/job-scanner"'));
   assert.ok(studentNav.includes('to="/ats-analyzer"'));
 
   assert.ok(sideMenu.includes("navigate('/ats-analyzer')"));
-  assert.ok(sideMenu.includes("navigate('/job-scanner')"));
+  assert.ok(!sideMenu.includes("navigate('/job-scanner')"));
   assert.ok(!sideMenu.includes('job-master-1-08wg.onrender.com'));
 });
 

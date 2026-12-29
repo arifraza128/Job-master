@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { X, Briefcase, Trophy, Award, Calendar, FileText, User, FileSearch, Scan } from 'lucide-react';
+import { X, Briefcase, Trophy, Award, Calendar, FileText, User, FileSearch } from 'lucide-react';
 
 interface SideMenuProps {
   isOpen: boolean;
@@ -162,19 +162,6 @@ const SideMenu: React.FC<SideMenuProps> = ({
             <div className="flex items-center space-x-3">
               <FileSearch className="w-5 h-5" />
               <span className="font-medium">ATS Analyzer</span>
-            </div>
-          </button>
-
-          <button
-            onClick={() => {
-              navigate('/job-scanner');
-              onClose();
-            }}
-            className="w-full flex items-center justify-between p-4 rounded-lg transition-all duration-200 hover:bg-blue-50 text-gray-700 hover:text-blue-700"
-          >
-            <div className="flex items-center space-x-3">
-              <Scan className="w-5 h-5" />
-              <span className="font-medium">Job Scanner (JobGuard AI)</span>
             </div>
           </button>
         </div>

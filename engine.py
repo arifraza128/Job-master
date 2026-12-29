@@ -492,6 +492,147 @@ class SecureURLFetcher:
         return info
 
 
+NON_JOB_DOMAINS = {
+    "youtube.com",
+    "youtu.be",
+    "instagram.com",
+    "facebook.com",
+    "fb.com",
+    "twitter.com",
+    "x.com",
+    "tiktok.com",
+    "netflix.com",
+    "spotify.com",
+    "wikipedia.org",
+    "reddit.com",
+    "pinterest.com",
+    "twitch.tv",
+    "whatsapp.com",
+    "telegram.org",
+    "web.whatsapp.com",
+    "bing.com",
+    "yahoo.com",
+    "flipkart.com",
+    "myntra.com",
+    "zomato.com",
+    "swiggy.com",
+    "hotstar.com",
+    "primevideo.com",
+}
+
+CONDITIONAL_NON_JOB_DOMAINS = {
+    "google.com",
+    "amazon.com",
+    "amazon.in",
+    "github.com",
+    "medium.com",
+}
+
+JOB_BOARD_HINTS = (
+    "linkedin.com/jobs",
+    "indeed.",
+    "internshala.",
+    "naukri.",
+    "glassdoor.",
+    "wellfound.",
+    "angel.co",
+    "greenhouse.io",
+    "lever.co",
+    "myworkdayjobs.com",
+    "ashbyhq.com",
+    "smartrecruiters.com",
+    "workable.com",
+    "bamboohr.com",
+    "icims.com",
+    "unstop.com",
+    "foundit.in",
+    "instahyre.com",
+    "amazon.jobs",
+    "careers.",
+    "jobs.",
+)
+
+JOB_CONTENT_KEYWORDS = (
+    "responsibilities",
+    "qualifications",
+    "requirements",
+    "job description",
+    "apply now",
+    "apply for this",
+    "internship",
+    "full-time",
+    "part-time",
+    "stipend",
+    "salary",
+    "compensation",
+    "hiring",
+    "vacancy",
+    "openings",
+    "role overview",
+    "skills required",
+    "preferred qualifications",
+    "experience required",
+    "employment type",
+    "eligibility",
+    "ctc",
+    "recruiter",
+    "about the role",
+    "who can apply",
+)
+
+
+def _strip_www(host: str) -> str:
+    host = (host or "").lower().split(":")[0]
+    for prefix in ("www.", "m.", "mobile."):
+        if host.startswith(prefix):
+            host = host[len(prefix):]
+    return host
+
+
+def _classify_job_relevance(url: str, text: str, extracted_data: dict | None) -> tuple[bool, str]:
+    parsed = urlparse(url)
+    host = _strip_www(parsed.netloc)
+    path_lower = (parsed.path or "").lower()
+    full_lower = url.lower()
+
+    # 1. Explicit non-job entertainment/social/shopping domains
+    for blocked in NON_JOB_DOMAINS:
+        if host == blocked or host.endswith("." + blocked):
+            return False, f"'{host}' is not a job portal or career page."
+
+    # 2. General sites unless explicitly on a /careers or /jobs path
+    for cond in CONDITIONAL_NON_JOB_DOMAINS:
+        if (host == cond or host.endswith("." + cond)) and not any(
+            seg in path_lower for seg in ("/career", "/job", "/hiring", "/opening", "/intern")
+        ):
+            return False, f"'{host}' URL does not point to a careers or job posting page."
+
+    # 3. Known job board / ATS domains
+    if any(hint in full_lower for hint in JOB_BOARD_HINTS):
+        return True, "Recognized job portal or careers page."
+
+    # 4. Structured metadata or strong job-content signals in extracted page text
+    if extracted_data:
+        meta_hits = sum(
+            1
+            for k in ("company", "salary", "employment_type", "experience", "duration")
+            if extracted_data.get(k)
+        )
+        if meta_hits >= 2:
+            return True, "Structured job metadata detected."
+
+    lower_text = (text or "").lower()
+    keyword_hits = sum(1 for kw in JOB_CONTENT_KEYWORDS if kw in lower_text)
+    if keyword_hits >= 2:
+        return True, f"Detected {keyword_hits} job-posting signals."
+
+    if any(seg in path_lower for seg in ("/career", "/job", "/hiring", "/vacancy", "/internship", "/apply")):
+        if keyword_hits >= 1 or not lower_text:
+            return True, "Career/job URL path detected."
+
+    return False, "Page content does not appear to be a job or internship posting."
+
+
 class JobGuardDecisionEngine:
     def __init__(self, url_model, job_model, tfidf_vectorizer, fetcher: SecureURLFetcher | None = None):
         self.url_model = url_model
@@ -500,11 +641,38 @@ class JobGuardDecisionEngine:
         self.fetcher = fetcher or SecureURLFetcher()
 
     def analyze_url(self, url: str) -> dict:
+        parsed_host = _strip_www(urlparse(url).netloc)
+
+        # Fast-reject known non-job domains (e.g., YouTube, Instagram, Wikipedia) before fetching
+        for blocked in NON_JOB_DOMAINS:
+            if parsed_host == blocked or parsed_host.endswith("." + blocked):
+                return {
+                    "url": url,
+                    "domain": urlparse(url).netloc,
+                    "is_job_posting": False,
+                    "website_reachable": True,
+                    "job_extraction_status": "Not a Job Posting",
+                    "evidence_confidence": "N/A",
+                    "estimated_risk_percentage": None,
+                    "classification": "NOT A JOB POSTING",
+                    "detected_warnings": [
+                        f"'{parsed_host}' is a non-job website (social media, video, search, or shopping)."
+                    ],
+                    "explanation": (
+                        "JobGuard AI only analyzes job and internship links. "
+                        "Please paste a valid career portal or job posting URL."
+                    ),
+                    "url_risk_prob": None,
+                    "job_risk_prob": None,
+                    "extracted_data": None,
+                }
+
         fetch_result = self.fetcher.fetch_text(url)
 
         report = {
             "url": url,
             "domain": fetch_result.get("domain", urlparse(url).netloc),
+            "is_job_posting": True,
             "website_reachable": fetch_result["status"] == "success",
             "job_extraction_status": "Success" if fetch_result["text"] else "Failed/No Text",
             "evidence_confidence": "LOW",
@@ -517,7 +685,25 @@ class JobGuardDecisionEngine:
             "extracted_data": fetch_result.get("extracted_data"),
         }
 
-        # Always compute URL structural risk even if fetch fails
+        # Check job relevance after fetching content
+        is_job, relevance_reason = _classify_job_relevance(
+            url, fetch_result.get("text", ""), fetch_result.get("extracted_data")
+        )
+        if not is_job:
+            report["is_job_posting"] = False
+            report["job_extraction_status"] = "Not a Job Posting"
+            report["evidence_confidence"] = "N/A"
+            report["estimated_risk_percentage"] = None
+            report["classification"] = "NOT A JOB POSTING"
+            report["detected_warnings"] = [relevance_reason]
+            report["explanation"] = (
+                "This link does not appear to be a job or internship posting. "
+                "JobGuard AI only calculates risk scores for job application links."
+            )
+            report["extracted_data"] = None
+            return report
+
+        # Always compute URL structural risk for valid job links
         url_features = extract_url_features(url)
         url_df = pd.DataFrame([url_features])[FEATURE_COLS]
         url_risk_prob = float(self.url_model.predict_proba(url_df)[0, 1])

@@ -57,10 +57,11 @@ interface ExtractedPageData {
 interface AnalyzeResponse {
   url: string;
   domain: string;
+  is_job_posting?: boolean;
   website_reachable: boolean;
   job_extraction_status: string;
   evidence_confidence: string;
-  estimated_risk_percentage: number;
+  estimated_risk_percentage: number | null;
   classification: string;
   detected_warnings: string[];
   explanation: string;
@@ -72,7 +73,8 @@ interface AnalyzeResponse {
 interface HistoryItem {
   url: string;
   domain: string;
-  estimated_risk_percentage: number;
+  is_job_posting?: boolean;
+  estimated_risk_percentage: number | null;
   classification: string;
   page_title?: string;
   analyzed_at?: string;
@@ -260,16 +262,33 @@ const JobScanner: React.FC = () => {
   const handleSendToAtsAnalyzer = () => {
     if (!result) return;
     const ext = result.extracted_data;
-    const jdParts = [
+    const headerParts = [
       ext?.title ? `Role: ${ext.title}` : '',
       ext?.company ? `Company: ${ext.company}` : '',
       ext?.location ? `Location: ${ext.location}` : '',
-      ext?.job_description || ext?.meta_description || '',
+      ext?.employment_type ? `Type: ${ext.employment_type}` : '',
+      ext?.salary ? `Compensation: ${ext.salary}` : '',
+      ext?.experience ? `Experience: ${ext.experience}` : '',
     ].filter(Boolean);
+
+    const sectionParts: string[] = [];
+    if (ext?.sections && ext.sections.length > 0) {
+      for (const sec of ext.sections) {
+        const lines: string[] = [];
+        if (sec.heading) lines.push(sec.heading);
+        if (sec.paragraphs?.length) lines.push(...sec.paragraphs);
+        if (sec.bullets?.length) lines.push(...sec.bullets.map((b) => `- ${b}`));
+        if (lines.length) sectionParts.push(lines.join('\n'));
+      }
+    } else if (ext?.job_description || ext?.meta_description) {
+      sectionParts.push(ext.job_description || ext.meta_description || '');
+    }
+
+    const formattedJd = [headerParts.join('\n'), ...sectionParts].filter(Boolean).join('\n\n');
 
     navigate('/ats-analyzer', {
       state: {
-        jdText: jdParts.join('\n\n'),
+        jdText: formattedJd,
         jobTitle: ext?.title || result.domain,
       },
     });
@@ -513,12 +532,24 @@ const JobScanner: React.FC = () => {
               </div>
 
               <div className="flex flex-col items-center justify-center">
-                <h4 className="font-semibold text-gray-900 mb-3">Estimated Fake-Job Risk</h4>
-                <RiskDonutChart
-                  percentage={result.estimated_risk_percentage}
-                  color={statusStyle.color}
-                  textClass={statusStyle.text}
-                />
+                {result.is_job_posting === false || result.estimated_risk_percentage === null ? (
+                  <div className="p-6 rounded-2xl bg-slate-50 border border-slate-200 text-center max-w-xs space-y-2">
+                    <AlertTriangle className="w-10 h-10 text-slate-500 mx-auto" />
+                    <h4 className="font-semibold text-slate-800">Not a Job Posting</h4>
+                    <p className="text-xs text-slate-600 leading-relaxed">
+                      Risk percentage is only calculated for job or internship links. Please enter a valid career page or job posting URL.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <h4 className="font-semibold text-gray-900 mb-3">Estimated Fake-Job Risk</h4>
+                    <RiskDonutChart
+                      percentage={result.estimated_risk_percentage}
+                      color={statusStyle.color}
+                      textClass={statusStyle.text}
+                    />
+                  </>
+                )}
               </div>
             </div>
 
@@ -821,9 +852,12 @@ const JobScanner: React.FC = () => {
                       <p className="text-xs text-gray-500 truncate">{item.domain}</p>
                     </div>
                     <div className="flex items-center gap-3 shrink-0">
-                      <span className={`font-semibold ${style.text}`}>
-                        {item.estimated_risk_percentage}%
-                      </span>
+                      {item.estimated_risk_percentage !== null &&
+                        item.estimated_risk_percentage !== undefined && (
+                          <span className={`font-semibold ${style.text}`}>
+                            {item.estimated_risk_percentage}%
+                          </span>
+                        )}
                       <span className={`text-xs px-2.5 py-1 rounded-lg border ${style.bg} ${style.text}`}>
                         {item.classification}
                       </span>

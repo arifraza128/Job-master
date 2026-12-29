@@ -16,6 +16,8 @@ import {
   Trash2,
   FileText,
   ShieldCheck,
+  Link as LinkIcon,
+  Copy,
 } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
@@ -24,6 +26,17 @@ import SimpleFooter from '../components/SimpleFooter';
 import type { AnalysisResponse, DeleteResponse, GenerateResponse } from '../types/ats';
 
 const ATS_API_BASE = import.meta.env.VITE_ATS_API_URL || '/ats-api';
+const JOBGUARD_API_BASE = import.meta.env.VITE_JOBGUARD_API_URL || '/jobguard-api';
+
+function formatCleanJd(raw: string): string {
+  return raw
+    .replace(/\r\n/g, '\n')
+    .replace(/([a-z0-9)])(Role Overview|Key Responsibilities|Responsibilities|Requirements|Preferred Qualifications|Required Qualifications|What You[’']ll Gain|Benefits|Location|Timings|Duration|Stipend|Salary):/gi, '$1\n\n$2:')
+    .replace(/(Role Overview|Key Responsibilities|Responsibilities|Requirements|Preferred Qualifications|Required Qualifications|About the Role|Job Description):(\S)/gi, '$1:\n$2')
+    .replace(/\s*[✔✓•●▪]\s*/g, '\n- ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+}
 
 type TabKey = 'upload' | 'analysis' | 'evidence' | 'improve' | 'editor' | 'export' | 'privacy';
 
@@ -74,8 +87,81 @@ const AtsAnalyzer: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<TabKey>('upload');
   const [resumeFile, setResumeFile] = useState<File | null>(null);
-  const [jdText, setJdText] = useState(navState?.jdText || '');
+  const [jdUrl, setJdUrl] = useState('');
+  const [fetchingJdUrl, setFetchingJdUrl] = useState(false);
+  const [jdText, setJdText] = useState(navState?.jdText ? formatCleanJd(navState.jdText) : '');
   const [saveResume, setSaveResume] = useState(true);
+
+  const fetchJdFromLink = async (overrideUrl?: string) => {
+    const rawUrl = (overrideUrl ?? jdUrl).trim();
+    if (!rawUrl) {
+      toast.error('Please enter a valid job posting URL.');
+      return;
+    }
+    const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl}`;
+    setFetchingJdUrl(true);
+    setError(null);
+    try {
+      const resp = await fetch(`${JOBGUARD_API_BASE}/analyze`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ url: normalizedUrl }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) {
+        throw new Error(data.detail || 'Failed to fetch job link.');
+      }
+      if (data.is_job_posting === false || data.classification === 'NOT A JOB POSTING') {
+        throw new Error(
+          data.explanation || 'This URL does not appear to be a job posting. Please paste a real job link.'
+        );
+      }
+      const ext = data.extracted_data;
+      if (!ext) {
+        throw new Error('Could not extract job description from this URL. Please paste the JD text manually.');
+      }
+
+      const headerLines = [
+        ext.title ? `Role: ${ext.title}` : '',
+        ext.company ? `Company: ${ext.company}` : '',
+        ext.location ? `Location: ${ext.location}` : '',
+        ext.employment_type ? `Type: ${ext.employment_type}` : '',
+        ext.salary ? `Compensation: ${ext.salary}` : '',
+        ext.duration ? `Duration: ${ext.duration}` : '',
+        ext.experience ? `Experience: ${ext.experience}` : '',
+      ].filter(Boolean);
+
+      const sectionBlocks: string[] = [];
+      if (Array.isArray(ext.sections) && ext.sections.length > 0) {
+        for (const sec of ext.sections) {
+          const block: string[] = [];
+          if (sec.heading) block.push(sec.heading);
+          if (Array.isArray(sec.paragraphs) && sec.paragraphs.length > 0) {
+            block.push(...sec.paragraphs);
+          }
+          if (Array.isArray(sec.bullets) && sec.bullets.length > 0) {
+            block.push(...sec.bullets.map((b: string) => `- ${b}`));
+          }
+          if (block.length > 0) sectionBlocks.push(block.join('\n'));
+        }
+      } else if (ext.job_description || ext.meta_description) {
+        sectionBlocks.push(formatCleanJd(ext.job_description || ext.meta_description));
+      }
+
+      const formatted = [headerLines.join('\n'), ...sectionBlocks].filter(Boolean).join('\n\n').trim();
+      if (!formatted || formatted.length < 40) {
+        throw new Error('The job page did not contain enough readable description text. Please paste the JD manually.');
+      }
+      setJdText(formatted);
+      toast.success(`Extracted formatted Job Description${ext.title ? ` for "${ext.title}"` : ''}!`);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Failed to extract job description from link.';
+      setError(msg);
+      toast.error(msg);
+    } finally {
+      setFetchingJdUrl(false);
+    }
+  };
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -434,15 +520,59 @@ const AtsAnalyzer: React.FC = () => {
             </div>
 
             <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col space-y-4">
-              <h2 className="text-base font-semibold text-gray-900 flex items-center gap-2">
-                <FileText className="w-5 h-5 text-indigo-600" />
-                2. Target Job Description
-              </h2>
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-semibold text-gray-900 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-indigo-600" />
+                  2. Target Job Description
+                </h2>
+                {jdText.trim() && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setJdText((prev) => formatCleanJd(prev));
+                      toast.success('Formatted Job Description cleanly!');
+                    }}
+                    className="text-xs font-medium text-indigo-600 hover:text-indigo-800"
+                  >
+                    Clean Format
+                  </button>
+                )}
+              </div>
+
+              {/* Optional: Fetch & format JD directly from a Job URL */}
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <LinkIcon className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                  <input
+                    type="text"
+                    value={jdUrl}
+                    onChange={(e) => setJdUrl(e.target.value)}
+                    placeholder="Optional: Paste a job link to auto-extract formatted JD..."
+                    className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+                <button
+                  type="button"
+                  disabled={fetchingJdUrl || !jdUrl.trim()}
+                  onClick={() => fetchJdFromLink()}
+                  className="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-semibold inline-flex items-center gap-1.5 transition disabled:opacity-50 shrink-0"
+                >
+                  {fetchingJdUrl ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <LinkIcon className="w-3.5 h-3.5" />}
+                  {fetchingJdUrl ? 'Fetching...' : 'Fetch JD'}
+                </button>
+              </div>
+
               <textarea
                 value={jdText}
-                onChange={(e) => setJdText(e.target.value)}
-                rows={10}
-                placeholder="Paste the full job description here (requirements, responsibilities, preferred skills)..."
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setJdText(val);
+                  if (/^https?:\/\/\S+$/i.test(val.trim())) {
+                    setJdUrl(val.trim());
+                  }
+                }}
+                rows={9}
+                placeholder="Paste the full job description here (or paste a job link above and click Fetch JD)..."
                 className="flex-1 w-full border border-gray-300 rounded-xl p-3.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <button
@@ -973,6 +1103,30 @@ const AtsAnalyzer: React.FC = () => {
                     </div>
                   ))}
                 </div>
+              </div>
+            )}
+
+            {generated.latex_source && (
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <p className="text-xs font-semibold uppercase text-gray-500">
+                    LaTeX Source (Overleaf / pdflatex Ready)
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText(generated.latex_source || '');
+                      toast.success('Copied valid LaTeX source to clipboard!');
+                    }}
+                    className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 hover:text-indigo-900 bg-indigo-50 px-3 py-1 rounded-lg border border-indigo-200"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    Copy LaTeX
+                  </button>
+                </div>
+                <pre className="p-4 rounded-xl bg-slate-900 text-slate-100 border border-slate-700 text-xs font-mono whitespace-pre-wrap max-h-96 overflow-y-auto">
+                  {generated.latex_source}
+                </pre>
               </div>
             )}
 

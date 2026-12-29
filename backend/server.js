@@ -5,16 +5,18 @@ const helmet = require('helmet');
 const rateLimit = require('express-rate-limit');
 const connectDB = require('./config/database');
 const config = require('./config/config');
+const { seedInitialData } = require('./scripts/seedData');
 
 const app = express();
 const PORT = config.PORT;
 
 // Connect to database
 let dbConnected = false;
-connectDB().then(connected => {
+connectDB().then(async (connected) => {
     dbConnected = connected;
     if (connected) {
         console.log('✅  Database connection successful');
+        await seedInitialData();
     } else {
         console.log('⚠️  Server running without database connection');
         console.log('   Some features may not work properly');

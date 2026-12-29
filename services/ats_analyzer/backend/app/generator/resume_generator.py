@@ -18,6 +18,24 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Spacer
 
 from backend.app.parser.document_parser import ParsedResume, parse_resume_bytes
 
+UNICODE_REPLACEMENTS = {
+    "\u2013": "--",      # en-dash
+    "\u2014": "---",     # em-dash
+    "\u2018": "'",       # left single quote
+    "\u2019": "'",       # right single quote
+    "\u201c": "``",      # left double quote
+    "\u201d": "''",      # right double quote
+    "\u2022": "-",       # bullet
+    "\u25cf": "-",       # black circle
+    "\u25aa": "-",       # small square
+    "\u2714": "*",       # heavy check
+    "\u2713": "*",       # check mark
+    "\u2192": "->",      # right arrow
+    "\u20b9": "INR ",    # rupee symbol
+    "\u00a0": " ",       # nbsp
+    "\u200b": "",        # zero-width space
+}
+
 LATEX_SPECIAL_CHARS = {
     "\\": r"\textbackslash{}",
     "&": r"\&",
@@ -29,11 +47,17 @@ LATEX_SPECIAL_CHARS = {
     "}": r"\}",
     "~": r"\textasciitilde{}",
     "^": r"\textasciicircum{}",
+    "|": r"\textbar{}",
 }
 
 
 def escape_latex(text: str) -> str:
-    return "".join(LATEX_SPECIAL_CHARS.get(ch, ch) for ch in text)
+    normalized = text
+    for src, dst in UNICODE_REPLACEMENTS.items():
+        normalized = normalized.replace(src, dst)
+    # Strip any remaining non-ASCII characters that can break pdflatex
+    normalized = normalized.encode("ascii", "ignore").decode("ascii")
+    return "".join(LATEX_SPECIAL_CHARS.get(ch, ch) for ch in normalized)
 
 
 @dataclass
@@ -154,11 +178,16 @@ def build_truthful_revised_text(
 
 
 def render_latex(revised_text: str) -> tuple[str, dict[str, Any]]:
-    """Generate a clean single-column LaTeX resume with escaped special characters."""
+    """Generate a clean, Overleaf/pdflatex-ready single-column ATS LaTeX resume."""
     lines = revised_text.splitlines()
-    title = escape_latex(lines[0]) if lines else "Resume"
-    contact = escape_latex(lines[1]) if len(lines) > 1 and "|" in lines[1] else ""
-    body_start = 2 if contact else 1
+    title = escape_latex(lines[0].strip()) if lines and lines[0].strip() else "Resume"
+
+    contact = ""
+    body_start = 1
+    if len(lines) > 1 and ("|" in lines[1] or "@" in lines[1]):
+        contact_parts = [escape_latex(p.strip()) for p in lines[1].split("|") if p.strip()]
+        contact = r" \enspace\textbar\enspace ".join(contact_parts)
+        body_start = 2
 
     body_blocks: list[str] = []
     known_headers = {"SUMMARY", "EXPERIENCE", "PROJECTS", "EDUCATION", "SKILLS", "CERTIFICATIONS"}
@@ -175,35 +204,61 @@ def render_latex(revised_text: str) -> tuple[str, dict[str, Any]]:
             if in_list:
                 body_blocks.append(r"\end{itemize}")
                 in_list = False
+            body_blocks.append("")
             body_blocks.append(rf"\section*{{{escape_latex(s.title())}}}")
-        elif s.startswith(("-", "*", "•")):
+        elif s.startswith(("-", "*", "•", "●", "▪")):
+            item_text = s.lstrip("-*•●▪ ").strip()
+            if not item_text:
+                continue
             if not in_list:
                 body_blocks.append(r"\begin{itemize}")
                 in_list = True
-            item = escape_latex(s.lstrip("-*• ").strip())
-            body_blocks.append(rf"  \item {item}")
+            body_blocks.append(rf"  \item {escape_latex(item_text)}")
         else:
             if in_list:
                 body_blocks.append(r"\end{itemize}")
                 in_list = False
-            body_blocks.append(escape_latex(s) + r"\\")
+            body_blocks.append(escape_latex(s))
+            body_blocks.append("")
 
     if in_list:
         body_blocks.append(r"\end{itemize}")
 
+    # Collapse consecutive blank lines for clean formatting
+    cleaned_body: list[str] = []
+    for line in body_blocks:
+        if line == "" and (not cleaned_body or cleaned_body[-1] == ""):
+            continue
+        cleaned_body.append(line)
+
+    header_block = f"\\begin{{center}}\n  {{\\LARGE\\bfseries {title}}}"
+    if contact:
+        header_block += f"\\\\[4pt]\n  {{\\small {contact}}}\n"
+    else:
+        header_block += "\n"
+    header_block += "\\end{center}\n"
+
     latex_src = (
         "\\documentclass[11pt,letterpaper]{article}\n"
-        "\\usepackage[margin=0.75in]{geometry}\n"
+        "\\usepackage[utf8]{inputenc}\n"
         "\\usepackage[T1]{fontenc}\n"
+        "\\usepackage{lmodern}\n"
+        "\\usepackage[margin=0.7in]{geometry}\n"
         "\\usepackage{enumitem}\n"
-        "\\setlist[itemize]{noitemsep, topsep=2pt}\n"
+        "\\usepackage{titlesec}\n"
+        "\\usepackage{parskip}\n"
+        "\\usepackage[hidelinks]{hyperref}\n\n"
         "\\pagestyle{empty}\n"
-        "\\begin{document}\n"
-        f"\\begin{{center}}\n  {{\\LARGE \\textbf{{{title}}}}}\\\\[4pt]\n"
-        + (f"  {contact}\n" if contact else "")
-        + "\\end{center}\n\n"
-        + "\n".join(body_blocks)
-        + "\n\\end{document}\n"
+        "\\setlength{\\parindent}{0pt}\n"
+        "\\setlength{\\parskip}{4pt}\n"
+        "\\setlist[itemize]{leftmargin=1.5em, noitemsep, topsep=2pt, partopsep=0pt}\n"
+        "\\titleformat{\\section}{\\large\\bfseries\\uppercase}{}{0em}{}[\\titlerule]\n"
+        "\\titlespacing*{\\section}{0pt}{10pt}{4pt}\n\n"
+        "\\begin{document}\n\n"
+        + header_block
+        + "\n"
+        + "\n".join(cleaned_body).strip()
+        + "\n\n\\end{document}\n"
     )
 
     validation = validate_latex_source(latex_src)
