@@ -231,7 +231,7 @@ const registerAdmin = async (req, res) => {
 // @access  Public
 const login = async (req, res) => {
     try {
-        const { email, password } = req.body;
+        const { email, password, expectedRole } = req.body;
         const normalizedEmail = email ? email.trim().toLowerCase() : '';
 
         // Check if user exists
@@ -240,6 +240,17 @@ const login = async (req, res) => {
             return res.status(401).json({
                 success: false,
                 error: 'Invalid credentials'
+            });
+        }
+
+        // Enforce portal role separation when logging in from Student Login vs Admin Login
+        if (expectedRole && user.role !== expectedRole) {
+            const msg = expectedRole === 'admin'
+                ? 'This email is registered as a Student account, not an Admin. Please use Student Login or register a new Admin account at /admin-signup.'
+                : 'This email is registered as an Admin account. Please use Admin Login (/admin-login).';
+            return res.status(403).json({
+                success: false,
+                error: msg
             });
         }
 
