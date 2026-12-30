@@ -39,13 +39,13 @@ const SideMenu: React.FC<SideMenuProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex">
+    <div className="fixed inset-0 z-[60] flex">
       {/* Side Menu Panel */}
       <motion.div
         initial={{ x: -300 }}
         animate={{ x: 0 }}
         exit={{ x: -300 }}
-        transition={{ type: "spring", damping: 30, stiffness: 300 }}
+        transition={{ duration: 0.2, ease: "easeOut" }}
         className="relative z-10 w-80 bg-[#fffff9] shadow-2xl h-full overflow-y-auto"
       >
         {/* Header */}
@@ -200,7 +200,11 @@ export const GlobalStudentSideMenu: React.FC = () => {
     return () => {
       active = false;
     };
-  }, [user?.role, isSideMenuOpen]);
+  }, [user?.role]);
+
+  useEffect(() => {
+    setIsSideMenuOpen(false);
+  }, [location.pathname, setIsSideMenuOpen]);
 
   if (user?.role !== 'student') return null;
 
