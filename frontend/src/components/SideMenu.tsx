@@ -1,6 +1,5 @@
 import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { motion } from 'framer-motion';
 import { X, Briefcase, Trophy, Award, Calendar, FileText, User, FileSearch } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { useSideMenu } from '../contexts/SideMenuContext';
@@ -31,22 +30,23 @@ const SideMenu: React.FC<SideMenuProps> = ({
 }) => {
   const navigate = useNavigate();
 
-  if (!isOpen) return null;
-
   const handleTabClick = (tab: 'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements') => {
     onTabChange(tab);
     onClose();
   };
 
   return (
-    <div className="fixed inset-0 z-[60] flex">
+    <div
+      className={`fixed inset-0 z-[60] flex transition-opacity duration-200 ${
+        isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      }`}
+      aria-hidden={!isOpen}
+    >
       {/* Side Menu Panel */}
-      <motion.div
-        initial={{ x: -300 }}
-        animate={{ x: 0 }}
-        exit={{ x: -300 }}
-        transition={{ duration: 0.2, ease: "easeOut" }}
-        className="relative z-10 w-80 bg-[#fffff9] shadow-2xl h-full overflow-y-auto"
+      <div
+        className={`relative z-10 w-80 bg-[#fffff9] shadow-2xl h-full overflow-y-auto transform transition-transform duration-200 ease-out ${
+          isOpen ? 'translate-x-0' : '-translate-x-full'
+        }`}
       >
         {/* Header */}
         <div className="sticky top-0 bg-[#fffff9]  border-b border-gray-200  p-3 flex items-center justify-between">
@@ -168,7 +168,7 @@ const SideMenu: React.FC<SideMenuProps> = ({
             </div>
           </button>
         </div>
-      </motion.div>
+      </div>
 
       {/* Backdrop - click outside to close */}
       <div
