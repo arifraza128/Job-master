@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap'); */
+
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;500;600;700;800&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,18 +8,15 @@
 
 :root {
   --toast-bg: #ffffff;
-  --toast-color: #181d27;
-  --card-bg: #ffffff;
-  --canvas-bg: #f7f8fa;
-  --brand-indigo: #5e5ce6;
-  --help-periwinkle: #8e82f6;
+  --toast-color: #374151;
+  --card-bg: linear-gradient(to top right, #fffef1, #ffffff);
+  /* --dashboard-bg: linear-gradient(to top right, #d3d3a8, #ffffff); */
 }
 
 .dark {
   --toast-bg: #1f2937;
   --toast-color: #f9fafb;
-  --card-bg: #111827;
-  --canvas-bg: #0b0f19;
+  --card-bg: #1f2937;
 }
 
 * {
@@ -29,13 +28,10 @@ html {
 }
 
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
-  background-color: #f7f8fa;
-  color: #181d27;
+  font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: 1.5;
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
 

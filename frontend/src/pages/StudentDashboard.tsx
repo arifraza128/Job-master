@@ -10,16 +10,15 @@ import EventCard from '../components/EventCard';
 import ProblemStatementCard from '../components/ProblemStatementCard';
 import { SkeletonJobCard } from '../components/LoadingComponents';
 import SimpleFooter from '../components/SimpleFooter';
-import StudentOverview from '../components/StudentOverview';
 import Pagination from '../components/Pagination';
 import Chatbot from '../components/Chatbot';
 import { useAuth } from '../contexts/AuthContext';
 import { problemStatementsApi } from '../services/api';
 
 const StudentDashboard: React.FC = () => {
-  const { user, jobs, savedJobs, appliedJobs, competitions, certifications, events, isJobsLoading, isCompetitionsLoading, isCertificationsLoading, isEventsLoading } = useAuth();
+  const { user, jobs, competitions, certifications, events, isJobsLoading, isCompetitionsLoading, isCertificationsLoading, isEventsLoading } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
-  const [activeTab, setActiveTab] = useState<'overview' | 'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements'>('overview');
+  const [activeTab, setActiveTab] = useState<'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements'>('jobs');
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedJobType, setSelectedJobType] = useState<'all' | 'Full-time' | 'Internship' | 'Part-time'>('all');
   const [selectedCompetitionType, setSelectedCompetitionType] = useState<'all' | 'hackathon' | 'ideathon' | 'competition'>('all');
@@ -42,15 +41,16 @@ const StudentDashboard: React.FC = () => {
   // Sync activeTab with URL query parameters
   useEffect(() => {
     const tabParam = searchParams.get('tab');
-    if (tabParam && ['overview', 'jobs', 'competitions', 'certifications', 'events', 'problem-statements'].includes(tabParam)) {
-      setActiveTab(tabParam as 'overview' | 'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements');
+    if (tabParam && ['jobs', 'competitions', 'certifications', 'events', 'problem-statements'].includes(tabParam)) {
+      setActiveTab(tabParam as 'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements');
     } else if (!tabParam) {
-      setActiveTab('overview');
+      // Default to jobs when no tab parameter is present
+      setActiveTab('jobs');
     }
   }, [searchParams]);
 
 
-  const handleTabChange = (tab: 'overview' | 'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements') => {
+  const handleTabChange = (tab: 'jobs' | 'competitions' | 'certifications' | 'events' | 'problem-statements') => {
     setActiveTab(tab);
     setSearchParams({ tab });
     setSearchTerm('');
@@ -265,74 +265,46 @@ const StudentDashboard: React.FC = () => {
   }, [fetchProblemStatements]);
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] dark:bg-gray-950 py-2">
-      <div className="overflow-hidden">
-        <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-6 py-4">
-          {activeTab === 'overview' && (
-            <StudentOverview
-              userName={user?.name}
-              jobs={jobs}
-              savedCount={savedJobs.length}
-              appliedCount={appliedJobs.length}
-              competitionsCount={competitions.length}
-              certificationsCount={certifications.length}
-              eventsCount={events.length}
-              onSelectTab={handleTabChange}
-            />
-          )}
-
-          {activeTab !== 'overview' && (
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="mb-5 flex flex-wrap items-center justify-between gap-3"
-            >
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <h1 className="text-[28px] font-bold text-[#0D062D] dark:text-white tracking-tight capitalize">
-                    {activeTab === 'problem-statements'
-                      ? 'Problem Statements'
-                      : activeTab === 'competitions'
-                      ? 'Competitions & Hackathons'
-                      : activeTab}
-                  </h1>
-                  <span className="px-2.5 py-0.5 rounded-full bg-[#5030E5]/10 text-[#5030E5] text-xs font-semibold">
-                    {activeTab === 'jobs'
-                      ? filteredJobs.length
-                      : activeTab === 'competitions'
-                      ? filteredCompetitions.length
-                      : activeTab === 'certifications'
-                      ? filteredCertifications.length
-                      : activeTab === 'events'
-                      ? filteredEvents.length
-                      : filteredProblemStatements.length}
-                  </span>
-                </div>
-                <p className="text-[13px] text-[#787486] dark:text-gray-400 mt-0.5">
-                  Discover verified opportunities tailored for your career growth.
-                </p>
-              </div>
-            </motion.div>
-          )}
+    <div className="min-h-screen bg-[#fffff9] dark:bg-gray-900 py-2">
+      <div className=" rounded-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden"
+        style={{
+          background: 'var(--dashboard-bg)',
+        }}>
+        <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-4"
+          >
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+              Hello{user?.name ? `, ${user.name}` : ''}
+            </h1>
+            <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
+              Browse Opportunities
+            </h2>
+            <p className="text-gray-600 dark:text-gray-300">
+              Discover verified job postings, competitions, and certifications from trusted organizations.
+            </p>
+          </motion.div>
 
           {/* Filters Section - Jobs */}
           {activeTab === 'jobs' && (
             <motion.div
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.05 }}
-              className="bg-white dark:bg-gray-900 rounded-2xl border border-[#EAECF0] dark:border-gray-800 p-4 mb-5"
+              transition={{ delay: 0.1 }}
+              className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 mb-4"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 mb-2">
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-2 mb-2 dark:bg-gray-800 rounded-lg p-3">
                 <div className="lg:col-span-2">
-                  <div className="relative">
-                    <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-[#8E95A2] w-4 h-4" />
+                  <div className="relative ">
+                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
                     <input
                       type="text"
                       placeholder="Search jobs, companies, or skills..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-[#F5F6F8] placeholder:text-[#8E95A2] w-full px-3 py-2 text-[13px] border border-transparent rounded-xl focus:border-[#5E5CE6]/40 focus:bg-white focus:outline-none dark:bg-gray-800 dark:text-white transition-colors"
+                      className="pl-10 bg-[rgb(255,255,249)]  placeholder:text-black w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                     />
                   </div>
                 </div>

@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Trophy, Calendar, Users, Award, ExternalLink, Flag } from 'lucide-react';
+import { Trophy, Calendar, Users, Award, ExternalLink,Flag, CheckCircle, AlertTriangle, Clock, XCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export interface Competition {
@@ -23,123 +24,229 @@ interface CompetitionCardProps {
 }
 
 const CompetitionCard: React.FC<CompetitionCardProps> = ({ competition, index = 0 }) => {
-  if (!competition) return null;
-
-  const diffDays = competition.deadline
-    ? Math.ceil((new Date(competition.deadline).getTime() - Date.now()) / (1000 * 3600 * 24))
-    : 99;
-  const expired = diffDays < 0;
-
-  const accentColor =
-    competition.type === 'hackathon'
-      ? '#5030E5'
-      : competition.type === 'ideathon'
-      ? '#FFA500'
-      : '#8BC48A';
-
-  const typePill =
-    competition.type === 'hackathon'
-      ? 'bg-[#D8727D]/15 text-[#D8727D]'
-      : competition.type === 'ideathon'
-      ? 'bg-[#DFA874]/20 text-[#D58D49]'
-      : 'bg-[#83C29D]/20 text-[#68B266]';
-
-  const handleRegister = () => {
-    if (expired) {
-      toast.error('Registration deadline has passed.');
-      return;
-    }
-    if (competition.registrationLink) {
-      const url = /^https?:\/\//i.test(competition.registrationLink)
-        ? competition.registrationLink
-        : `https://${competition.registrationLink}`;
-      window.open(url, '_blank', 'noopener,noreferrer');
+  // Debug log to see the actual competition data
+  console.log('🔍 CompetitionCard received:', competition);
+  
+  // Safety check - if competition is undefined or null, don't render
+  if (!competition) {
+    console.error('❌ CompetitionCard: competition is undefined or null');
+    return null;
+  }
+  
+  // Calculate deadline status
+  const getDeadlineStatus = () => {
+    if (!competition.deadline) return { 
+      status: 'No Deadline', 
+      color: 'gray', 
+      bgColor: '', 
+      textColor: 'text-black',
+      icon: Clock
+    };
+    
+    const deadline = new Date(competition.deadline);
+    const now = new Date();
+    const timeDiff = deadline.getTime() - now.getTime();
+    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+    
+    if (daysDiff < 0) {
+      return { 
+        status: 'Registration Closed', 
+        color: 'red', 
+        bgColor: '', 
+        textColor: 'text-black',
+        icon: XCircle
+      };
+    } else if (daysDiff <= 3) {
+      return { 
+        status: 'Closing Soon', 
+        color: 'orange', 
+        bgColor: '', 
+        textColor: 'text-black',
+        icon: AlertTriangle
+      };
+    } else if (daysDiff <= 7) {
+      return { 
+        status: 'Closing This Week', 
+        color: 'yellow', 
+        bgColor: '', 
+        textColor: 'text-black',
+        icon: Clock
+      };
     } else {
-      toast.error('Registration link unavailable');
+      return { 
+        status: 'Open', 
+        color: 'green', 
+        bgColor: '', 
+        textColor: 'text-black',
+        icon: CheckCircle
+      };
     }
   };
 
+  const deadlineStatus = getDeadlineStatus();
+
+  const handleRegister = () => {
+    if (!competition.registrationLink) {
+      toast.error('No registration link available');
+      return;
+    }
+
+    // Check if it's a URL or email/phone
+    if (competition.registrationLink.startsWith('http://') || competition.registrationLink.startsWith('https://')) {
+      window.open(competition.registrationLink, '_blank');
+    } else if (competition.registrationLink.includes('@')) {
+      // Email address
+      window.open(`mailto:${competition.registrationLink}`, '_blank');
+    } else if (competition.registrationLink.includes('+') || competition.registrationLink.replace(/\D/g, '').length >= 10) {
+      // Phone number
+      window.open(`tel:${competition.registrationLink}`, '_blank');
+    } else {
+      // Other text - just copy to clipboard
+      navigator.clipboard.writeText(competition.registrationLink);
+      toast.success('Registration link copied to clipboard!');
+    }
+  };
+
+
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.22, delay: Math.min(index * 0.04, 0.25) }}
-      className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-[#E5E7EB]/90 dark:border-gray-800 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full"
+      transition={{ duration: 0.3, delay: index * 0.1 }}
+      className=" rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-600  overflow-hidden h-full flex flex-col"
+      style={{
+        background: 'var(--card-bg)',
+      }}
+      data-aos="fade-up"
+      data-aos-delay={index * 100}
     >
-      {/* Project M. Colored Top Accent Line */}
-      <div className="h-[3px] w-full rounded-full mb-4" style={{ backgroundColor: accentColor }} />
+      {/* Header Section */}
+      <div className="p-4 pb-3 flex-1">
+        <div className="flex justify-between items-start mb-3">
+          <div className="flex-1 min-w-0">
+            <h3 className="text-xl font-bold text-gray-900  mb-2 leading-tight line-clamp-2">
+              {competition.title}
+            </h3>
+            <div className="flex items-center space-x-2 text-black mb-2">
+              <Trophy className="w-4 h-4 flex-shrink-0 text-black" />
+              <span className="font-medium truncate">{competition.organizingBy || 'Unknown Organizer'}</span>
+            </div>
+          </div>
+          <div className="ml-3 flex items-center space-x-2">
+            <div className="p-2.5 rounded-xl  text-purple-600  border-purple-200/50  flex-shrink-0">
+              <Trophy className="w-5 h-5 text-black" />
+            </div>
+          </div>
+        </div>
 
-      {/* Top Tag Row */}
-      <div className="flex items-center justify-between gap-2 mb-3">
-        <div className="flex items-center gap-1.5">
-          <span className={`px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold capitalize ${typePill}`}>
-            {competition.type}
+        {/* Competition Type Badge */}
+        <div className="mb-3 flex items-center justify-between">
+          <span className={`inline-flex items-center py-1.5 rounded-full text-sm font-semibold text-black`}>
+        <Flag className="w-4 h-4 flex-shrink-0 text-black mr-2" />
+            {competition.type ? competition.type.charAt(0).toUpperCase() + competition.type.slice(1) : 'Competition'}
           </span>
-          <span
-            className={`px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold ${
-              expired
-                ? 'bg-[#D8727D]/15 text-[#D8727D]'
-                : 'bg-[#83C29D]/20 text-[#68B266]'
-            }`}
-          >
-            {expired ? 'Closed' : diffDays <= 5 ? `${diffDays}d left` : 'Open'}
+          
+          {/* Deadline Status Badge */}
+          <span className={`inline-flex items-center text-xs font-semibold ${deadlineStatus.textColor}`}>
+            <deadlineStatus.icon className="w-4 h-4 mr-1 text-black" />
+            {deadlineStatus.status}
           </span>
         </div>
-        <Trophy className="w-4 h-4 text-[#D58D49]" />
-      </div>
 
-      {/* Title & Organizer */}
-      <h3 className="text-[17px] font-semibold text-[#0D062D] dark:text-white leading-snug mb-1">
-        {competition.title}
-      </h3>
-      <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#787486] mb-2.5">
-        <Flag className="w-3.5 h-3.5 shrink-0" />
-        <span className="truncate">{competition.organizingBy}</span>
+        {/* Participants and Deadline */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+                      <div className="flex items-center space-x-2 text-sm text-black">
+              <Users className="w-4 h-4 flex-shrink-0 text-black" />
+              <div className="min-w-0">
+                <span className="truncate block">Max: {competition.maxParticipants || 'Unlimited'} participants</span>
+              </div>
+            </div>
+          <div className="flex items-center space-x-2 text-sm text-black">
+            <Calendar className="w-4 h-4 flex-shrink-0 text-black" />
+            <div className="min-w-0 flex-1">
+              <div className="break-words">
+                <span className="font-medium">Deadline:</span>
+                <span className="ml-1">
+                  {competition.deadline ? new Date(competition.deadline).toLocaleDateString('en-US', { 
+                    year: 'numeric', 
+                    month: 'short', 
+                    day: 'numeric' 
+                  }) : 'No deadline'}
+                </span>
+              </div>
+              {competition.deadline && (
+                <div className="text-xs mt-1">
+                  {(() => {
+                    const deadline = new Date(competition.deadline);
+                    const now = new Date();
+                    const timeDiff = deadline.getTime() - now.getTime();
+                    const daysDiff = Math.ceil(timeDiff / (1000 * 3600 * 24));
+                    
+                    if (daysDiff < 0) {
+                      return <span className="text-red-600 ">Closed {Math.abs(daysDiff)} day{Math.abs(daysDiff) !== 1 ? 's' : ''} ago</span>;
+                    } else if (daysDiff === 0) {
+                      return <span className="text-orange-600 ">Closes today!</span>;
+                    } else if (daysDiff === 1) {
+                      return <span className="text-orange-600 ">Closes tomorrow</span>;
+                    } else if (daysDiff <= 7) {
+                      return <span className="text-yellow-600 ">Closes in {daysDiff} days</span>;
+                    } else {
+                      return <span className="text-blue-600 ">Closes in {daysDiff} days</span>;
+                    }
+                  })()}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+
+        {/* Prize Pool Display */}
+        {competition.prizePool && (
+          <div className="flex items-center space-x-2 test-sm mb-3 rounded-md w-fit">
+            <Award className="w-4 h-4 flex-shrink-0 text-black" />
+            <span className="text-xs font-semibold text-black ">
+              Prize Pool: {competition.prizePool}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Description */}
-      <p className="text-[12px] text-[#787486] dark:text-gray-400 leading-relaxed line-clamp-3 mb-4">
-        {competition.description}
-      </p>
+      <div className="px-4 pb-3">
+        <p className="text-black text-sm leading-relaxed line-clamp-3">
+          {competition.description || 'No description available'}
+        </p>
+      </div>
 
-      {/* Meta & Action */}
-      <div className="mt-auto pt-3 border-t border-[#F0F0F0] dark:border-gray-800 space-y-2.5">
-        {competition.prizePool && (
-          <div className="flex items-center gap-1.5 text-[12px] font-semibold text-[#0D062D] dark:text-gray-200">
-            <Award className="w-3.5 h-3.5 text-[#D58D49] shrink-0" />
-            <span className="truncate">{competition.prizePool}</span>
-          </div>
-        )}
-
-        <div className="flex items-center justify-between text-[11.5px] text-[#787486]">
-          <span className="inline-flex items-center gap-1">
-            <Users className="w-3.5 h-3.5" />
-            {competition.maxParticipants || 'Open'}
-          </span>
-          {competition.deadline && (
-            <span className="inline-flex items-center gap-1">
-              <Calendar className="w-3.5 h-3.5" />
-              {new Date(competition.deadline).toLocaleDateString('en-US', {
-                month: 'short',
-                day: 'numeric',
-              })}
-            </span>
-          )}
-        </div>
-
+      {/* Register Button */}
+      <div className="px-4 pb-4 mt-auto">
         <button
-          type="button"
           onClick={handleRegister}
-          disabled={expired}
-          className={`w-full py-2 px-3 rounded-lg text-[12px] font-semibold transition inline-flex items-center justify-center gap-1.5 ${
-            expired
-              ? 'bg-[#F5F5F5] text-[#9CA3AF] cursor-not-allowed'
-              : 'bg-[#5030E5] hover:bg-[#4024C7] text-white'
+          disabled={deadlineStatus.status === 'Registration Closed'}
+          className={`w-fit py-1.5 px-3 rounded-md font-semibold transition-all duration-300 flex items-center justify-center space-x-1 shadow-lg hover:shadow-xl transform backdrop-blur-md border border-white/20 relative overflow-hidden group ${
+            deadlineStatus.status === 'Registration Closed'
+              ? 'bg-gray-400  text-gray-200  cursor-not-allowed opacity-60'
+              : 'bg-gradient-to-r from-indigo-600/90 to-blue-600/90 hover:from-indigo-700 hover:to-blue-700 text-white hover:shadow-xl'
           }`}
+          style={{
+            backdropFilter: 'blur(10px)',
+            WebkitBackdropFilter: 'blur(10px)'
+          }}
         >
-          <span>{expired ? 'Registration Closed' : 'Register Now'}</span>
-          {!expired && <ExternalLink className="w-3.5 h-3.5" />}
+          <span className="relative z-10">
+            {deadlineStatus.status === 'Registration Closed' ? 'Registration Closed' : 'Register Now'}
+          </span>
+          {deadlineStatus.status !== 'Registration Closed' && (
+            <ExternalLink className="w-4 h-4 relative z-10 text-white" />
+          )}
         </button>
+        
+        {/* Additional deadline info below button */}
+        {deadlineStatus.status === 'Registration Closed' && (
+          <p className="text-center text-xs text-red-600  mt-2">
+            This competition is no longer accepting registrations
+          </p>
+        )}
       </div>
     </motion.div>
   );
