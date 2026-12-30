@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { MapPin, Bookmark, ExternalLink, Building,Briefcase, Calendar, IndianRupee, X, CheckCircle, AlertTriangle, Clock, XCircle, FileSearch } from 'lucide-react';
@@ -180,7 +180,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, index = 0, savedJobId, isFromSav
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
-      className="rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-600  overflow-hidden h-full flex flex-col"
+      className="rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#EAECF0]  overflow-hidden h-full flex flex-col"
       style={{
         background: 'var(--card-bg)',
       }}
@@ -333,7 +333,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, index = 0, savedJobId, isFromSav
             {job.skills.slice(0, 4).map((skill) => (
               <span
                 key={skill}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#fffddd] border-[#c5c5c5]"
+                className="px-3 py-1.5 rounded-lg text-xs font-medium bg-[#F4F5F7] border-[#EAECF0] text-[#374151]"
                 style={{ 
                   // backgroundColor: 'rgb(255,247,237)',
                   // borderColor: 'rgb(255,235,205)',
@@ -379,7 +379,7 @@ const JobCard: React.FC<JobCardProps> = ({ job, index = 0, savedJobId, isFromSav
             className={`w-fit py-1.5 px-3 rounded-md font-semibold transition-all duration-300 flex items-center justify-center space-x-1 shadow-lg hover:shadow-xl transform backdrop-blur-md border border-white/20 relative overflow-hidden group ${
               deadlineStatus.status === 'Expired' || isApplied
                 ? 'bg-gray-400  text-gray-200  cursor-not-allowed opacity-60'
-                : 'bg-gradient-to-r from-indigo-600/90 to-blue-600/90 hover:from-indigo-700 hover:to-blue-700 text-white hover:shadow-xl '
+                : 'bg-[#5E5CE6] hover:bg-[#4F4DD8] text-white hover:shadow-xl '
             }`}
             style={{
               backdropFilter: 'blur(10px)',

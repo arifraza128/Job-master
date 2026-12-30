@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+﻿/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -102,28 +102,28 @@ const AdminLogin: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] pt-20 pb-10 px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md rounded-xl p-6 backdrop-blur-sm border border-white/20 shadow-2xl"
+        className="w-full max-w-md bg-white rounded-2xl p-8 border border-[#EAECF0] shadow-sm"
       >
         {/* Logo / Branding */}
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 p-3 backdrop-blur-sm border border-white/20 shadow-2xl rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto w-14 h-14 p-3 bg-[#5E5CE6] rounded-2xl flex items-center justify-center mb-4 shadow-sm">
             <Shield className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-[#fdc42f]">Job Master</h1>
-          <p className="text-gray-400 mt-2">Faculty login portal</p>
+          <h1 className="text-2xl font-bold text-[#181D27] tracking-tight">Job Master</h1>
+          <p className="text-[#6B7280] text-sm mt-1">Faculty login portal</p>
         </div>
 
         {/* Login form */}
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Faculty Email</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Faculty Email</label>
             <div className="relative ">
-              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="email"
                 name="email"
@@ -131,16 +131,16 @@ const AdminLogin: React.FC = () => {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="pl-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Enter your faculty email"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Password</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Password</label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="password"
                 name="password"
@@ -148,13 +148,13 @@ const AdminLogin: React.FC = () => {
                 required
                 value={formData.password}
                 onChange={handleChange}
-                className="pl-10 pr-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 pr-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Enter your password"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-200"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] hover:text-gray-200"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -175,7 +175,7 @@ const AdminLogin: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#fdc42f] text-black font-semibold py-2 rounded-full hover:bg-yellow-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#5E5CE6] text-white font-semibold py-2.5 rounded-xl hover:bg-[#4F4DD8] shadow-xs transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? 'Signing In...' : 'Access Admin Panel'}
           </button>
@@ -183,9 +183,9 @@ const AdminLogin: React.FC = () => {
 
         {/* Extra links */}
         <div className="text-center mt-6 space-y-2">
-          <p className="text-gray-400 text-sm">
+          <p className="text-[#6B7280] text-sm">
             Student?{' '}
-            <Link to="/login" className="text-[#fdc42f] hover:underline">
+            <Link to="/login" className="text-[#5E5CE6] font-semibold hover:underline">
               Login here
             </Link>
           </p>
@@ -215,15 +215,15 @@ const AdminLogin: React.FC = () => {
                 onClick={(e) => e.stopPropagation()}
               >
                 <div className="flex items-center justify-between mb-6">
-                  <h3 className="text-xl font-bold text-white">Reset Password</h3>
-                  <button onClick={() => setShowForgotPassword(false)} className="text-gray-400 hover:text-gray-200">
+                  <h3 className="text-lg font-bold text-[#181D27]">Reset Password</h3>
+                  <button onClick={() => setShowForgotPassword(false)} className="text-[#6B7280] hover:text-gray-200">
                     <X className="w-6 h-6" />
                   </button>
                 </div>
 
                 <form onSubmit={handleForgotPassword} className="space-y-4">
                   <div>
-                    <label className="block text-sm text-gray-400 mb-1">Faculty Email Address</label>
+                    <label className="block text-sm text-[#6B7280] mb-1">Faculty Email Address</label>
                     <input
                       id="reset-email"
                       type="email"
@@ -231,7 +231,7 @@ const AdminLogin: React.FC = () => {
                       value={forgotPasswordEmail}
                       onChange={(e) => setForgotPasswordEmail(e.target.value)}
                       placeholder="Enter your faculty email address"
-                      className="w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                      className="w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                     />
                   </div>
 
@@ -239,21 +239,21 @@ const AdminLogin: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowForgotPassword(false)}
-                      className="flex-1 px-4 py-2 border border-gray-700 text-gray-300 rounded-lg font-medium hover:bg-gray-800"
+                      className="flex-1 px-4 py-2 border border-gray-700 text-[#4B5563] rounded-lg font-medium hover:bg-gray-800"
                     >
                       Cancel
                     </button>
                     <button
                       type="submit"
                       disabled={isForgotPasswordLoading}
-                      className="flex-1 bg-[#fdc42f] text-black font-semibold py-2 rounded-lg hover:bg-yellow-400 disabled:opacity-50"
+                      className="flex-1 bg-[#5E5CE6] text-white font-semibold py-2.5 rounded-xl hover:bg-[#4F4DD8] disabled:opacity-50"
                     >
                       {isForgotPasswordLoading ? 'Sending...' : 'Send Reset Link'}
                     </button>
                   </div>
                 </form>
 
-                <p className="mt-4 text-sm text-gray-400 text-center">
+                <p className="mt-4 text-sm text-[#6B7280] text-center">
                   We'll send you a link to reset your password. Check your email inbox.
                 </p>
               </motion.div>

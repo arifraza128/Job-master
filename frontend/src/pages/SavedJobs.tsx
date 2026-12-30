@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { motion } from 'framer-motion';
 import { Bookmark } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -15,7 +15,7 @@ const SavedJobs: React.FC = () => {
   console.log('🔍 SavedJobs component - savedJobs length:', savedJobs?.length);
 
   return (
-    <div className="min-h-screen bg-[#fffff9] dark:bg-gray-900 flex flex-col">
+    <div className="min-h-screen bg-white dark:bg-gray-900 flex flex-col">
       <div className="flex-1 pt-5">
         <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div
@@ -75,7 +75,7 @@ const SavedJobs: React.FC = () => {
               </p>
               <button
                 onClick={() => window.location.href = '/dashboard'}
-                className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
+                className="bg-[#5E5CE6] hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
               >
                 Browse Jobs
               </button>
@@ -87,7 +87,7 @@ const SavedJobs: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              className="mt-12 bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-8 text-center"
+              className="mt-12 bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-8 text-center"
             >
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 Ready to apply?

@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+﻿import React, { useState, useMemo } from 'react';
 import { motion } from 'framer-motion';
 import { Search, Filter, Grid, List, Calendar, MapPin, Clock } from 'lucide-react';
 import EventCard from '../components/EventCard';
@@ -48,7 +48,7 @@ const Events: React.FC = () => {
   }, [searchTerm, selectedCategory, selectedLocation]);
 
   return (
-    <div className="min-h-screen bg-[#fffffb] py-2">
+    <div className="min-h-screen bg-[#F7F8FA] py-2">
       <div className="rounded-2xl transition-all duration-300 border border-gray-100 overflow-hidden"
         style={{
           background: 'var(--dashboard-bg)',
@@ -75,7 +75,7 @@ const Events: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="bg-[#fffff9] bg-gray-800 rounded-lg shadow-lg border border-gray-200 border-gray-700 p-3 mb-4"
+            className="bg-white bg-gray-800 rounded-lg shadow-lg border border-gray-200 border-gray-700 p-3 mb-4"
           >
             <div className="grid grid-cols-1 lg:grid-cols-4 gap-2 mb-2 bg-gray-800 rounded-lg p-3">
               <div className="lg:col-span-2">
@@ -86,7 +86,7 @@ const Events: React.FC = () => {
                     placeholder="Search events, organizers, or descriptions..."
                     value={searchTerm}
                     onChange={(e) => setSearchTerm(e.target.value)}
-                    className="pl-10 bg-[rgb(255,255,249)] placeholder:text-black w-full px-3 py-2 border border-gray-300 border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-colors"
+                    className="pl-10 bg-[#F5F6F8] placeholder:text-black w-full px-3 py-2 border border-gray-300 border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-colors"
                   />
                 </div>
               </div>
@@ -96,7 +96,7 @@ const Events: React.FC = () => {
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value as any)}
-                  className="pl-10 bg-[rgb(255,255,249)] w-full px-3 py-2 border border-gray-300 border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-colors appearance-none"
+                  className="pl-10 bg-[#F5F6F8] w-full px-3 py-2 border border-gray-300 border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-colors appearance-none"
                 >
                   <option value="all">All Categories</option>
                   <option value="workshop">Workshop</option>
@@ -113,7 +113,7 @@ const Events: React.FC = () => {
                 <select
                   value={selectedLocation}
                   onChange={(e) => setSelectedLocation(e.target.value as any)}
-                  className="pl-10 w-full px-3 py-2 border bg-[rgb(255,255,249)] border-gray-300 border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-colors appearance-none"
+                  className="pl-10 w-full px-3 py-2 border bg-[#F5F6F8] border-gray-300 border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-gray-700 text-white transition-colors appearance-none"
                 >
                   <option value="all">All Locations</option>
                   <option value="online">Online</option>
@@ -246,7 +246,7 @@ const Events: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="mt-12 rounded-2xl bg-[#fffff9] bg-gray-800 transition-all duration-300 border border-gray-100 border-gray-700 overflow-hidden p-8 shadow-xl"
+            className="mt-12 rounded-2xl bg-white bg-gray-800 transition-all duration-300 border border-gray-100 border-gray-700 overflow-hidden p-8 shadow-xl"
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
               <div>

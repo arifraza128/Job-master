@@ -1,4 +1,4 @@
-// Removed unused eslint-disable directive
+﻿// Removed unused eslint-disable directive
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -74,28 +74,28 @@ const StudentSignup: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black px-4">
+    <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] pt-20 pb-10 px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md my-10 rounded-xl p-6 backdrop-blur-sm border border-white/20 shadow-2xl"
+        className="w-full max-w-md my-10 bg-white rounded-2xl p-8 border border-[#EAECF0] shadow-sm"
       >
         {/* Logo / Branding */}
         <div className="text-center mb-8">
-          <div className="mx-auto w-16 h-16 p-3 backdrop-blur-sm border border-white/20 shadow-2xl rounded-full flex items-center justify-center mb-4">
+          <div className="mx-auto w-14 h-14 p-3 bg-[#5E5CE6] rounded-2xl flex items-center justify-center mb-4 shadow-sm">
             <User className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-[#fdc42f]">Job Master</h1>
-          <p className="text-gray-400 mt-2">Create your student account</p>
+          <h1 className="text-2xl font-bold text-[#181D27] tracking-tight">Job Master</h1>
+          <p className="text-[#6B7280] text-sm mt-1">Create your student account</p>
         </div>
 
         {/* Signup form */}
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Full Name</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Full Name</label>
             <div className="relative">
-              <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <User className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="name"
                 name="name"
@@ -103,16 +103,16 @@ const StudentSignup: React.FC = () => {
                 required
                 value={formData.name}
                 onChange={handleChange}
-                className="pl-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Enter your full name"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Email</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Email</label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="email"
                 name="email"
@@ -120,23 +120,23 @@ const StudentSignup: React.FC = () => {
                 required
                 value={formData.email}
                 onChange={handleChange}
-                className="pl-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Enter your college email"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Department</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Department</label>
             <div className="relative">
-              <GraduationCap className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <GraduationCap className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <select
                 id="department"
                 name="department"
                 required
                 value={formData.department}
                 onChange={handleChange}
-                className="pl-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
               >
                 <option value="">Select your department</option>
                 <option value="Computer Science">Computer Science</option>
@@ -158,25 +158,25 @@ const StudentSignup: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Student ID</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Student ID</label>
             <div className="relative">
-              <Hash className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Hash className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="studentId"
                 name="studentId"
                 type="text"
                 value={formData.studentId}
                 onChange={handleChange}
-                className="pl-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Enter your student ID"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Password</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Password</label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="password"
                 name="password"
@@ -184,13 +184,13 @@ const StudentSignup: React.FC = () => {
                 required
                 value={formData.password}
                 onChange={handleChange}
-                className="pl-10 pr-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 pr-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Create a strong password"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-200"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] hover:text-gray-200"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -201,9 +201,9 @@ const StudentSignup: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm text-gray-400 mb-1">Confirm Password</label>
+            <label className="block text-sm text-[#6B7280] mb-1">Confirm Password</label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
               <input
                 id="confirmPassword"
                 name="confirmPassword"
@@ -211,13 +211,13 @@ const StudentSignup: React.FC = () => {
                 required
                 value={formData.confirmPassword}
                 onChange={handleChange}
-                className="pl-10 pr-10 w-full px-4 py-2 rounded-md bg-gray-800 border border-gray-700 text-white placeholder-gray-500 focus:ring-2 focus:ring-[#fdc42f] focus:border-transparent"
+                className="pl-10 pr-10 w-full px-4 py-2 rounded-md bg-[#F5F6F8] border border-transparent text-[#181D27] placeholder-[#8E95A2] rounded-xl focus:ring-2 focus:ring-[#5E5CE6]/30 focus:border-[#5E5CE6] focus:bg-white transition"
                 placeholder="Confirm your password"
               />
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-gray-200"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] hover:text-gray-200"
               >
                 {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -227,7 +227,7 @@ const StudentSignup: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading}
-            className="w-full bg-[#fdc42f] text-black font-semibold py-2 rounded-full hover:bg-yellow-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#5E5CE6] text-white font-semibold py-2.5 rounded-xl hover:bg-[#4F4DD8] shadow-xs transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? 'Creating Account...' : 'Create Account'}
           </button>
@@ -235,9 +235,9 @@ const StudentSignup: React.FC = () => {
 
         {/* Extra links */}
         <div className="text-center mt-6">
-          <p className="text-gray-400 text-sm">
+          <p className="text-[#6B7280] text-sm">
             Already have an account?{' '}
-            <Link to="/login" className="text-[#fdc42f] hover:underline">
+            <Link to="/login" className="text-[#5E5CE6] font-semibold hover:underline">
               Login here
             </Link>
           </p>

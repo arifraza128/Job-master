@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+﻿/* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { 
@@ -261,7 +261,7 @@ const Settings: React.FC = () => {
 
   if (!user) {
     return (
-      <div className="min-h-screen bg-[#fffff9] dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
+      <div className="min-h-screen bg-white dark:from-gray-900 dark:to-gray-800 flex items-center justify-center">
         <div className="text-center">
           <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">Access Denied</h2>
           <p className="text-gray-600 dark:text-gray-400">Please log in to access settings</p>
@@ -271,7 +271,7 @@ const Settings: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen bg-[#fffff9] dark:from-gray-900 dark:to-gray-800 py-12">
+    <div className="min-h-screen bg-white dark:from-gray-900 dark:to-gray-800 py-12">
       <div className="max-w-4xl xl:max-w-6xl 2xl:max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -294,7 +294,7 @@ const Settings: React.FC = () => {
           </div>
 
           {/* Tab Navigation */}
-          <div className="border-b bg-[#fffff9] border-gray-200 dark:border-gray-700">
+          <div className="border-b bg-white border-gray-200 dark:border-gray-700">
             <div className="flex">
               <button
                 onClick={() => setActiveTab('profile')}
@@ -335,7 +335,7 @@ const Settings: React.FC = () => {
           </div>
 
           {/* Content */}
-          <div className="p-6 bg-[#fffff9]">
+          <div className="p-6 bg-white">
             {activeTab === 'profile' && (
               <motion.div
                 initial={{ opacity: 0, x: -20 }}
@@ -387,7 +387,7 @@ const Settings: React.FC = () => {
                         type="text"
                         value={profileData.name}
                         onChange={(e) => handleProfileChange('name', e.target.value)}
-                        className="pl-10 bg-[#fffff9] w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                        className="pl-10 bg-white w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                         placeholder="Enter your full name"
                       />
                     </div>
@@ -420,7 +420,7 @@ const Settings: React.FC = () => {
                         type="tel"
                         value={profileData.phone}
                         onChange={(e) => handleProfileChange('phone', e.target.value)}
-                        className="pl-10 bg-[#fffff9] w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                        className="pl-10 bg-white w-full px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                         placeholder="Enter your phone number"
                       />
                     </div>
@@ -435,7 +435,7 @@ const Settings: React.FC = () => {
                       <select
                         value={profileData.department}
                         onChange={(e) => handleProfileChange('department', e.target.value)}
-                        className="pl-10 w-full px-3 py-3 bg-[#fffff9] border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                        className="pl-10 w-full px-3 py-3 bg-white border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                       >
                         <option value="">Select department</option>
                         <option value="Computer Science">Computer Science</option>
@@ -467,7 +467,7 @@ const Settings: React.FC = () => {
                           type="text"
                           value={profileData.studentId}
                           onChange={(e) => handleProfileChange('studentId', e.target.value)}
-                          className="pl-10 w-full bg-[#fffff9] px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                          className="pl-10 w-full bg-white px-3 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                           placeholder="Enter your student ID"
                         />
                       </div>
@@ -517,7 +517,7 @@ const Settings: React.FC = () => {
                 <h2 className="text-xl font-semibold text-gray-900 dark:text-white mb-6">Notification Preferences</h2>
                 
                 {/* Important Notice */}
-                <div className="bg-[#fffff9] dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                <div className="bg-white dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
                   <div className="flex items-start space-x-3">
                     <Info className="w-5 h-5 text-blue-600 dark:text-blue-400 mt-0.5 flex-shrink-0" />
                     <div>
@@ -536,7 +536,7 @@ const Settings: React.FC = () => {
                   {Object.entries(notificationPrefs).map(([key, value]) => (
                     <div
                       key={key}
-                      className="flex items-center justify-between p-4 bg-[#fffff9] dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600"
+                      className="flex items-center justify-between p-4 bg-white dark:bg-gray-700 rounded-lg border border-gray-200 dark:border-gray-600"
                     >
                       <div className="flex items-center space-x-3">
                         {getNotificationIcon(key)}

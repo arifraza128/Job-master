@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+﻿import React, { useState, useRef, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
 import { API_CONFIG } from '../config/api';
@@ -224,10 +224,10 @@ const Chatbot: React.FC = () => {
                         initial={{ opacity: 0, scale: 0.9, y: 20, x: 20 }}
                         animate={{ opacity: 1, scale: 1, y: 0, x: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20, x: 20 }}
-                        className="mb-4 w-80 sm:w-96 bg-[#fffff9] dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col h-[500px]"
+                        className="mb-4 w-80 sm:w-96 bg-white dark:bg-gray-800 rounded-2xl shadow-2xl border border-gray-200 dark:border-gray-700 overflow-hidden flex flex-col h-[500px]"
                     >
                         {/* Header */}
-                        <div className="bg-blue-600 p-4 flex items-center justify-between text-white shadow-md">
+                        <div className="bg-[#5E5CE6] p-4 flex items-center justify-between text-white shadow-md">
                             <div className="flex items-center space-x-3">
                                 <div className="p-2 bg-white/20 rounded-lg backdrop-blur-sm">
                                     <Bot className="w-6 h-6" />
@@ -255,7 +255,7 @@ const Chatbot: React.FC = () => {
                         </div>
 
                         {/* Chat History */}
-                        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-[#fffff9] dark:bg-gray-900/50">
+                        <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-white dark:bg-gray-900/50">
                             {chatHistory.map((chat, index) => (
                                 <div
                                     key={index}
