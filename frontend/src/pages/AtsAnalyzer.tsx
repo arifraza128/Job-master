@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -401,13 +401,13 @@ const AtsAnalyzer: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fffff9] flex flex-col">
+    <div className="min-h-screen bg-[#fffffb] dark:bg-gray-900 flex flex-col">
       <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-200"
+          className="flex flex-wrap items-center justify-between gap-4 bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700"
         >
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 rounded-xl bg-indigo-100 border border-indigo-200 flex items-center justify-center">
@@ -437,7 +437,7 @@ const AtsAnalyzer: React.FC = () => {
         </motion.div>
 
         {/* Tabs */}
-        <div className="bg-white p-2 rounded-2xl shadow-sm border border-gray-200 flex flex-wrap gap-1.5">
+        <div className="bg-[#fffff9] dark:bg-gray-800 p-2 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 flex flex-wrap gap-1.5">
           {tabs.map((tab) => (
             <button
               key={tab.key}
@@ -469,13 +469,13 @@ const AtsAnalyzer: React.FC = () => {
         {/* TAB 1: UPLOAD */}
         {activeTab === 'upload' && (
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-4">
               <h2 className="text-base font-semibold text-gray-900 flex items-center gap-2">
                 <Upload className="w-5 h-5 text-blue-600" />
                 1. Upload Resume (PDF, DOCX, or TXT)
               </h2>
 
-              <label className="block border-2 border-dashed border-gray-300 hover:border-blue-400 rounded-xl p-8 text-center cursor-pointer transition bg-gray-50/50">
+              <label className="block border-2 border-dashed border-gray-300 hover:border-blue-400 rounded-xl p-8 text-center cursor-pointer transition bg-[#fffef4] dark:bg-gray-900/40">
                 <input
                   type="file"
                   accept=".pdf,.docx,.txt"
@@ -519,7 +519,7 @@ const AtsAnalyzer: React.FC = () => {
               </label>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col space-y-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 flex flex-col space-y-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="text-base font-semibold text-gray-900 flex items-center gap-2">
                   <FileText className="w-5 h-5 text-indigo-600" />
@@ -548,7 +548,7 @@ const AtsAnalyzer: React.FC = () => {
                     value={jdUrl}
                     onChange={(e) => setJdUrl(e.target.value)}
                     placeholder="Optional: Paste a job link to auto-extract formatted JD..."
-                    className="w-full pl-9 pr-3 py-2 border border-gray-300 rounded-xl text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    className="w-full pl-9 pr-3 py-2 bg-[#fffffb] dark:bg-gray-900 border border-[#dcd8c5] dark:border-gray-700 rounded-xl text-xs text-gray-900 focus:outline-none focus:ring-2 focus:ring-indigo-500"
                   />
                 </div>
                 <button
@@ -573,7 +573,7 @@ const AtsAnalyzer: React.FC = () => {
                 }}
                 rows={9}
                 placeholder="Paste the full job description here (or paste a job link above and click Fetch JD)..."
-                className="flex-1 w-full border border-gray-300 rounded-xl p-3.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                className="flex-1 w-full bg-[#fffffb] dark:bg-gray-900 border border-[#dcd8c5] dark:border-gray-700 rounded-xl p-3.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-500"
               />
               <button
                 type="button"
@@ -601,7 +601,7 @@ const AtsAnalyzer: React.FC = () => {
         {activeTab === 'analysis' && analysis && (
           <div className="space-y-6">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col justify-between">
+              <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 flex flex-col justify-between">
                 <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
                   Job Match Estimate
                 </p>
@@ -618,7 +618,7 @@ const AtsAnalyzer: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col justify-between">
+              <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 flex flex-col justify-between">
                 <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
                   ATS Parseability
                 </p>
@@ -636,7 +636,7 @@ const AtsAnalyzer: React.FC = () => {
                 </p>
               </div>
 
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 flex flex-col justify-between">
+              <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 flex flex-col justify-between">
                 <p className="text-xs uppercase tracking-wider text-gray-500 font-semibold">
                   Model Breakdown
                 </p>
@@ -664,7 +664,7 @@ const AtsAnalyzer: React.FC = () => {
               </div>
             </div>
 
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-4">
               <h3 className="font-semibold text-gray-900">Summary</h3>
               <p className="text-sm text-gray-700 leading-relaxed">{analysis.one_line_summary}</p>
 
@@ -711,7 +711,7 @@ const AtsAnalyzer: React.FC = () => {
             {analysis.components.map((comp) => (
               <div
                 key={comp.name}
-                className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-3"
+                className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-semibold text-gray-900 capitalize">
@@ -771,14 +771,14 @@ const AtsAnalyzer: React.FC = () => {
         {/* TAB 4: IMPROVE */}
         {activeTab === 'improve' && analysis && (
           <div className="space-y-6">
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-4">
               <h3 className="font-semibold text-gray-900">Prioritized Recommendations</h3>
               {analysis.recommendations.length > 0 ? (
                 <div className="space-y-3">
                   {analysis.recommendations.map((rec) => (
                     <div
                       key={rec.id}
-                      className="p-4 rounded-xl border border-gray-200 bg-gray-50/50 space-y-2"
+                      className="p-4 rounded-xl border border-gray-200 bg-[#fffef4] dark:bg-gray-900/40 space-y-2"
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <h4 className="font-semibold text-sm text-gray-900">{rec.title}</h4>
@@ -803,7 +803,7 @@ const AtsAnalyzer: React.FC = () => {
             </div>
 
             {/* Gemini Gen AI Truthful Bullet Optimizer */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#d8d4f0] dark:border-indigo-800 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-indigo-600" />
@@ -823,7 +823,7 @@ const AtsAnalyzer: React.FC = () => {
                 value={bulletInput}
                 onChange={(e) => setBulletInput(e.target.value)}
                 placeholder="e.g. Built backend APIs in Python and deployed containers on AWS."
-                className="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full bg-[#fffffb] dark:bg-gray-900 border border-[#dcd8c5] dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -870,13 +870,13 @@ const AtsAnalyzer: React.FC = () => {
             </div>
 
             {analysis.skills_to_develop_or_confirm.length > 0 && (
-              <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-3">
+              <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-3">
                 <h3 className="font-semibold text-gray-900">Skills to Develop or Confirm</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {analysis.skills_to_develop_or_confirm.map((s) => (
                     <div
                       key={s.skill}
-                      className="p-3.5 rounded-xl border border-gray-200 bg-gray-50/50"
+                      className="p-3.5 rounded-xl border border-gray-200 bg-[#fffef4] dark:bg-gray-900/40"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-semibold text-sm text-gray-900">{s.skill}</span>
@@ -895,7 +895,7 @@ const AtsAnalyzer: React.FC = () => {
 
         {/* TAB 5: EDITOR / OPTIMIZER */}
         {activeTab === 'editor' && analysis && (
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-5">
+          <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-5">
             <div>
               <h3 className="font-semibold text-gray-900">Truthful Resume Optimizer</h3>
               <p className="text-sm text-gray-600 mt-1">
@@ -910,7 +910,7 @@ const AtsAnalyzer: React.FC = () => {
             ) : (
               <>
                 {/* Gemini Gen AI Truthful Bullet Optimizer */}
-            <div className="bg-white p-6 rounded-2xl shadow-sm border border-indigo-200 space-y-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#d8d4f0] dark:border-indigo-800 space-y-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-5 h-5 text-indigo-600" />
@@ -930,7 +930,7 @@ const AtsAnalyzer: React.FC = () => {
                 value={bulletInput}
                 onChange={(e) => setBulletInput(e.target.value)}
                 placeholder="e.g. Built backend APIs in Python and deployed containers on AWS."
-                className="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="w-full bg-[#fffffb] dark:bg-gray-900 border border-[#dcd8c5] dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
               />
               <button
                 type="button"
@@ -1013,7 +1013,7 @@ const AtsAnalyzer: React.FC = () => {
                     value={summaryOverride}
                     onChange={(e) => setSummaryOverride(e.target.value)}
                     placeholder="Leave blank to keep your existing summary..."
-                    className="w-full border border-gray-300 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    className="w-full bg-[#fffffb] dark:bg-gray-900 border border-[#dcd8c5] dark:border-gray-700 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
                   />
                 </div>
 
@@ -1071,7 +1071,7 @@ const AtsAnalyzer: React.FC = () => {
 
         {/* TAB 6: EXPORT */}
         {activeTab === 'export' && generated && (
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-5">
+          <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <h3 className="font-semibold text-gray-900">Ready to Export</h3>
@@ -1096,7 +1096,7 @@ const AtsAnalyzer: React.FC = () => {
                   {generated.change_log.map((c, idx) => (
                     <div
                       key={idx}
-                      className="p-3 rounded-xl bg-gray-50 border border-gray-200 text-sm"
+                      className="p-3 rounded-xl bg-[#fffef4] dark:bg-gray-900/50 border border-[#e6e3d3] dark:border-gray-700 text-sm"
                     >
                       <strong className="text-gray-900">{c.section}:</strong>{' '}
                       <span className="text-gray-700">{c.change}</span>
@@ -1134,7 +1134,7 @@ const AtsAnalyzer: React.FC = () => {
               <p className="text-xs font-semibold uppercase text-gray-500 mb-2">
                 Revised Resume Preview
               </p>
-              <pre className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs font-mono text-gray-800 whitespace-pre-wrap max-h-96 overflow-y-auto">
+              <pre className="p-4 rounded-xl bg-[#fffef4] dark:bg-gray-900/50 border border-[#e6e3d3] dark:border-gray-700 text-xs font-mono text-gray-800 whitespace-pre-wrap max-h-96 overflow-y-auto">
                 {generated.revised_plain_text}
               </pre>
             </div>
@@ -1143,7 +1143,7 @@ const AtsAnalyzer: React.FC = () => {
 
         {/* TAB 7: PRIVACY */}
         {activeTab === 'privacy' && (
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-4">
+          <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-4">
             <div className="flex items-center gap-2">
               <ShieldCheck className="w-6 h-6 text-green-600" />
               <h3 className="font-semibold text-gray-900">Privacy &amp; Data Deletion</h3>
