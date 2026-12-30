@@ -152,11 +152,17 @@ const DashboardShell: React.FC<DashboardShellProps> = ({ children }) => {
 
   const studentNavItems: NavItem[] = [
     {
+      label: 'Dashboard',
+      to: '/dashboard?tab=overview',
+      icon: LayoutGrid,
+      isActive: pathname === '/dashboard' && (!currentTab || currentTab === 'overview'),
+    },
+    {
       label: 'Browse Jobs',
       to: '/dashboard?tab=jobs',
-      icon: LayoutGrid,
+      icon: Briefcase,
       badge: jobs.length,
-      isActive: pathname === '/dashboard' && (!currentTab || currentTab === 'jobs'),
+      isActive: pathname === '/dashboard' && currentTab === 'jobs',
     },
     {
       label: 'Competitions',
