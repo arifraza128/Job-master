@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Eye, EyeOff, Lock, CheckCircle, XCircle } from 'lucide-react';
@@ -88,7 +88,7 @@ const ResetPassword: React.FC = () => {
 
   if (isValidating) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] pt-20 pb-10 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -96,7 +96,7 @@ const ResetPassword: React.FC = () => {
           className="text-center"
         >
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#fdc42f] mx-auto mb-4"></div>
-          <p className="text-[#6B7280]">Validating reset token...</p>
+          <p className="text-gray-400">Validating reset token...</p>
         </motion.div>
       </div>
     );
@@ -104,18 +104,18 @@ const ResetPassword: React.FC = () => {
 
   if (!isValidToken) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] pt-20 pb-10 px-4">
+      <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black px-4">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="w-full max-w-md bg-white rounded-2xl p-8 border border-[#EAECF0] shadow-sm text-center"
+          className="w-full max-w-md rounded-xl p-6 backdrop-blur-sm border border-white/20 shadow-2xl text-center"
         >
           <div className="mx-auto w-16 h-16 p-3 backdrop-blur-sm border border-white/20 shadow-2xl rounded-full flex items-center justify-center mb-6">
             <XCircle className="w-8 h-8 text-red-400" />
           </div>
           <h1 className="text-2xl font-bold text-white mb-4">Invalid Reset Link</h1>
-          <p className="text-[#6B7280] mb-6">
+          <p className="text-gray-400 mb-6">
             This password reset link is invalid or has expired. Please request a new one.
           </p>
           <button
@@ -130,21 +130,21 @@ const ResetPassword: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] pt-20 pb-10 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md bg-white rounded-2xl p-8 border border-[#EAECF0] shadow-sm"
+        className="w-full max-w-md rounded-xl p-6 backdrop-blur-sm border border-white/20 shadow-2xl"
       >
         {/* Logo / Branding */}
         <div className="text-center mb-8">
-          <div className="mx-auto w-14 h-14 p-3 bg-[#5E5CE6] rounded-2xl flex items-center justify-center mb-4 shadow-sm">
+          <div className="mx-auto w-16 h-16 p-3 backdrop-blur-sm border border-white/20 shadow-2xl rounded-full flex items-center justify-center mb-4">
             <Lock className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-[#181D27] tracking-tight">Job Master</h1>
-          <p className="text-[#6B7280] text-sm mt-1">Reset your password</p>
-          <p className="text-[#6B7280] text-sm mt-2">
+          <h1 className="text-3xl font-bold text-[#fdc42f]">Job Master</h1>
+          <p className="text-gray-400 mt-2">Reset your password</p>
+          <p className="text-gray-400 text-sm mt-2">
             Enter your new password for <span className="font-semibold text-[#fdc42f]">{userEmail}</span>
           </p>
         </div>
@@ -152,9 +152,9 @@ const ResetPassword: React.FC = () => {
         {/* Reset password form */}
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label className="block text-sm text-[#6B7280] mb-1">New Password</label>
+            <label className="block text-sm text-gray-400 mb-1">New Password</label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
                 type={showPassword ? 'text' : 'password'}
                 placeholder="Enter new password"
@@ -167,7 +167,7 @@ const ResetPassword: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] hover:text-[#181D27] transition-colors"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
               >
                 {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
@@ -176,9 +176,9 @@ const ResetPassword: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-sm text-[#6B7280] mb-1">Confirm Password</label>
+            <label className="block text-sm text-gray-400 mb-1">Confirm Password</label>
             <div className="relative">
-              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
+              <Lock className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
                 type={showConfirmPassword ? 'text' : 'password'}
                 placeholder="Confirm new password"
@@ -191,19 +191,19 @@ const ResetPassword: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] hover:text-[#181D27] transition-colors"
+                className="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-white transition-colors"
               >
                 {showConfirmPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
               </button>
             </div>
           </div>
 
-          <div className="flex items-center space-x-2 text-sm text-[#6B7280]">
+          <div className="flex items-center space-x-2 text-sm text-gray-400">
             <CheckCircle className={`w-4 h-4 ${newPassword.length >= 6 ? 'text-green-500' : 'text-gray-600'}`} />
             <span>At least 6 characters</span>
           </div>
 
-          <div className="flex items-center space-x-2 text-sm text-[#6B7280]">
+          <div className="flex items-center space-x-2 text-sm text-gray-400">
             <CheckCircle className={`w-4 h-4 ${newPassword === confirmPassword && newPassword.length > 0 ? 'text-green-500' : 'text-gray-600'}`} />
             <span>Passwords match</span>
           </div>
@@ -211,7 +211,7 @@ const ResetPassword: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading || newPassword !== confirmPassword || newPassword.length < 6}
-            className="w-full bg-[#fdc42f] text-gray-900 py-3 px-6 rounded-xl font-semibold hover:bg-yellow-400 disabled:bg-gray-600 disabled:text-[#6B7280] disabled:cursor-not-allowed transition-colors flex items-center justify-center"
+            className="w-full bg-[#fdc42f] text-gray-900 py-3 px-6 rounded-xl font-semibold hover:bg-yellow-400 disabled:bg-gray-600 disabled:text-gray-400 disabled:cursor-not-allowed transition-colors flex items-center justify-center"
           >
             {isLoading ? (
               <>

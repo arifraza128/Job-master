@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Plus, Edit3 } from 'lucide-react';
@@ -178,15 +178,15 @@ const CreateJob: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#F7F8FA] dark:bg-gray-900 py-8">
+    <div className="min-h-screen bg-[#fffffb] dark:bg-gray-900 py-8">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
+          className="bg-[#fffff9] dark:bg-gray-800 rounded-2xl shadow-xl border border-gray-200 dark:border-gray-700 overflow-hidden"
         >
           {/* Header */}
-          <div className="bg-[#5E5CE6] px-8 py-6">
+          <div className="bg-gradient-to-r from-blue-600 to-purple-600 px-8 py-6">
             <h1 className="text-3xl font-bold text-white mb-2">Create New Job</h1>
             <p className="text-blue-100">Post a new job opportunity</p>
           </div>
@@ -208,7 +208,7 @@ const CreateJob: React.FC = () => {
                     value={formData.title}
                     onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="e.g., Senior Software Engineer"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors"
                   />
                 </div>
 
@@ -223,7 +223,7 @@ const CreateJob: React.FC = () => {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="e.g., Tech Corp"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors"
                   />
                 </div>
 
@@ -238,7 +238,7 @@ const CreateJob: React.FC = () => {
                     value={formData.location}
                     onChange={(e) => setFormData({ ...formData, location: e.target.value })}
                     placeholder="e.g., New York, NY or Remote"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors"
                   />
                 </div>
 
@@ -251,7 +251,7 @@ const CreateJob: React.FC = () => {
                     required
                     value={formData.type}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value as 'Full-time' | 'Part-time' | 'Internship' })}
-                    className="w-full px-4 py-3 border bg-white border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
+                    className="w-full px-4 py-3 border bg-[#fffff9] border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
                   >
                     <option value="Full-time">Full-time</option>
                     <option value="Part-time">Part-time</option>
@@ -270,7 +270,7 @@ const CreateJob: React.FC = () => {
                         type="checkbox"
                         checked={formData.remote}
                         onChange={(e) => setFormData({ ...formData, remote: e.target.checked })}
-                        className="w-4 h-4 bg-white text-blue-600 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500 dark:bg-gray-700"
+                        className="w-4 h-4 bg-[#fffff9] text-blue-600 border-gray-300 dark:border-gray-600 rounded focus:ring-blue-500 dark:bg-gray-700"
                       />
                       <span className="ml-2 text-sm text-gray-700 dark:text-gray-300">Remote position available</span>
                     </label>
@@ -287,7 +287,7 @@ const CreateJob: React.FC = () => {
                     value={formData.skills}
                     onChange={(e) => setFormData({ ...formData, skills: e.target.value })}
                     placeholder="e.g., React, Node.js, Python"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors"
                   />
                   <p className="text-xs text-gray-500 dark:text-gray-400 mt-1">Separate skills with commas</p>
                 </div>
@@ -306,7 +306,7 @@ const CreateJob: React.FC = () => {
                     required
                     value={formData.deadline}
                     onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors"
                   />
                 </div>
 
@@ -321,7 +321,7 @@ const CreateJob: React.FC = () => {
                     value={formData.applyLink}
                     onChange={(e) => setFormData({ ...formData, applyLink: e.target.value })}
                     placeholder="https://example.com/apply"
-                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors"
+                    className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors"
                   />
                 </div>
 
@@ -341,7 +341,7 @@ const CreateJob: React.FC = () => {
                         value={formData.salary}
                         onChange={(e) => setFormData({ ...formData, salary: e.target.value })}
                         placeholder="e.g., 50000"
-                        className="w-full px-3 py-2 bg-white border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                        className="w-full px-3 py-2 bg-[#fffff9] border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
@@ -352,7 +352,7 @@ const CreateJob: React.FC = () => {
                         <select
                           value={formData.salaryCurrency}
                           onChange={(e) => setFormData({ ...formData, salaryCurrency: e.target.value })}
-                          className="w-full px-3 py-2 bg-white border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                          className="w-full px-3 py-2 bg-[#fffff9] border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                         >
                           <option value="USD">USD</option>
                           <option value="EUR">EUR</option>
@@ -369,7 +369,7 @@ const CreateJob: React.FC = () => {
                         <select
                           value={formData.salaryPeriod}
                           onChange={(e) => setFormData({ ...formData, salaryPeriod: e.target.value })}
-                          className="w-full px-3 py-2 border bg-white border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
+                          className="w-full px-3 py-2 border bg-[#fffff9] border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white"
                         >
                           <option value="yearly">Yearly</option>
                           <option value="monthly">Monthly</option>
@@ -391,7 +391,7 @@ const CreateJob: React.FC = () => {
                         value={formData.description}
                         onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                         placeholder="Describe the job role, responsibilities, requirements, and what the candidate will be doing..."
-                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white dark:bg-gray-700 dark:text-white transition-colors resize-none"
+                        className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-[#fffff9] dark:bg-gray-700 dark:text-white transition-colors resize-none"
                       />
                     </div>
                   </div>
@@ -420,7 +420,7 @@ const CreateJob: React.FC = () => {
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="flex items-center space-x-2 px-6 py-3 bg-[#5E5CE6] text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="flex items-center space-x-2 px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg hover:from-blue-700 hover:to-purple-700 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isSubmitting ? (
                   <>

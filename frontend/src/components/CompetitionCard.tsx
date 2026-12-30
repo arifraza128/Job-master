@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Trophy, Calendar, Users, Award, ExternalLink,Flag, CheckCircle, AlertTriangle, Clock, XCircle } from 'lucide-react';
@@ -113,7 +113,7 @@ const CompetitionCard: React.FC<CompetitionCardProps> = ({ competition, index = 
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: index * 0.1 }}
-      className=" rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-[#EAECF0]  overflow-hidden h-full flex flex-col"
+      className=" rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-600  overflow-hidden h-full flex flex-col"
       style={{
         background: 'var(--card-bg)',
       }}
@@ -226,7 +226,7 @@ const CompetitionCard: React.FC<CompetitionCardProps> = ({ competition, index = 
           className={`w-fit py-1.5 px-3 rounded-md font-semibold transition-all duration-300 flex items-center justify-center space-x-1 shadow-lg hover:shadow-xl transform backdrop-blur-md border border-white/20 relative overflow-hidden group ${
             deadlineStatus.status === 'Registration Closed'
               ? 'bg-gray-400  text-gray-200  cursor-not-allowed opacity-60'
-              : 'bg-[#5E5CE6] hover:bg-[#4F4DD8] text-white hover:shadow-xl'
+              : 'bg-gradient-to-r from-indigo-600/90 to-blue-600/90 hover:from-indigo-700 hover:to-blue-700 text-white hover:shadow-xl'
           }`}
           style={{
             backdropFilter: 'blur(10px)',

@@ -1,4 +1,4 @@
-﻿import React, { useState } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FileText, Calendar, Clock, Target, CheckSquare, X, AlertCircle, Send } from 'lucide-react';
 
@@ -39,10 +39,10 @@ const ProblemStatementCard: React.FC<ProblemStatementCardProps> = ({
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700"
+        className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700"
       >
-        <div className="p-6 bg-white">
-          <div className="flex items-start justify-between mb-4 bg-white">
+        <div className="p-6 bg-[#fffff9]">
+          <div className="flex items-start justify-between mb-4 bg-[#fffff9]">
             <div className="flex-1">
               <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
                 {problemStatement.title}
@@ -108,9 +108,9 @@ const ProblemStatementCard: React.FC<ProblemStatementCardProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-white dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 h-full"
+      className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 border border-gray-200 dark:border-gray-700 h-full"
     >
-      <div className="p-6 h-full flex flex-col bg-white">
+      <div className="p-6 h-full flex flex-col bg-[#fffff9]">
         <div className="flex items-start justify-between mb-4">
           <div className="flex-1 text-black">
             <h3 className="text-lg font-semibold text-black dark:text-white mb-2 line-clamp-2">
@@ -270,11 +270,11 @@ Best regards,
           animate={{ scale: 1, opacity: 1 }}
           exit={{ scale: 0.9, opacity: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="bg-white dark:bg-gray-900 rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative"
+          className="bg-[#fffff9] dark:bg-gray-900 rounded-lg shadow-2xl w-full max-w-4xl max-h-[90vh] overflow-y-auto relative"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="sticky top-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 p-6 flex justify-between items-start">
+          <div className="sticky top-0 bg-[#fffff9] dark:bg-gray-900 border-b border-gray-200 dark:border-gray-700 p-6 flex justify-between items-start">
             <div className="flex-1">
               <div className="flex items-center space-x-3 mb-2">
                 <FileText className="w-6 h-6 text-blue-600" />
@@ -332,7 +332,7 @@ Best regards,
                 <FileText className="w-5 h-5 mr-2 text-blue-600" />
                 Problem Description
               </h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+              <div className="bg-[#fffff9] dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                 <p className="text-black dark:text-gray-300 leading-relaxed whitespace-pre-wrap">
                   {problemStatement.description}
                 </p>
@@ -345,7 +345,7 @@ Best regards,
                 <Target className="w-5 h-5 mr-2 text-green-600" />
                 Objectives
               </h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+              <div className="bg-[#fffff9] dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                 <p className="text-black dark:text-gray-300 leading-relaxed whitespace-pre-wrap">
                   {problemStatement.objectives}
                 </p>
@@ -358,7 +358,7 @@ Best regards,
                 <CheckSquare className="w-5 h-5 mr-2 text-purple-600" />
                 Requirements
               </h3>
-              <div className="bg-white dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+              <div className="bg-[#fffff9] dark:bg-gray-800 rounded-lg p-4 border border-gray-200 dark:border-gray-700">
                 <p className="text-black dark:text-gray-300 leading-relaxed whitespace-pre-wrap">
                   {problemStatement.requirements}
                 </p>
@@ -418,7 +418,7 @@ Best regards,
           </div>
 
           {/* Footer */}
-          <div className="sticky bottom-0 bg-white dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-4 flex justify-between items-center">
+          <div className="sticky bottom-0 bg-[#fffff9] dark:bg-gray-900 border-t border-gray-200 dark:border-gray-700 p-4 flex justify-between items-center">
             <button
               onClick={handleSubmitModel}
               className="px-6 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors flex items-center space-x-2"

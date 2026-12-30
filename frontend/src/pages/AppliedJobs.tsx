@@ -1,4 +1,4 @@
-﻿import React from 'react';
+import React from 'react';
 import { motion } from 'framer-motion';
 import { CheckCircle, Clock, UserCheck, XCircle, AlertCircle, X,  } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -61,7 +61,7 @@ const AppliedJobs: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-white dark:bg-gray-900 flex flex-col">
+    <div className="min-h-screen bg-[#fffff9] dark:bg-gray-900 flex flex-col">
       <div className="flex-1 pt-5">
         <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -88,7 +88,7 @@ const AppliedJobs: React.FC = () => {
             transition={{ delay: 0.1 }}
             className="mb-8"
           >
-            <div className="bg-white dark:bg-gray-800/50 backdrop-blur-sm rounded-lg border border-gray-200/50 dark:border-gray-700/50 p-4">
+            <div className="bg-[#fffff9] dark:bg-gray-800/50 backdrop-blur-sm rounded-lg border border-gray-200/50 dark:border-gray-700/50 p-4">
               <div className="flex items-center justify-center">
                 <div className="flex items-center space-x-3">
                   <CheckCircle className="w-6 h-6 text-blue-600 dark:text-blue-400" />
@@ -124,7 +124,7 @@ const AppliedJobs: React.FC = () => {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.1 }}
-                  className="bg-bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden"
+                  className="bg-bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 overflow-hidden"
                 >
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-4">
@@ -212,7 +212,7 @@ const AppliedJobs: React.FC = () => {
             </p>
             <button
               onClick={() => window.location.href = '/dashboard'}
-              className="bg-[#5E5CE6] hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
+              className="bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white px-6 py-3 rounded-lg font-medium transition-all duration-200"
             >
               Browse Jobs
             </button>
@@ -224,7 +224,7 @@ const AppliedJobs: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.3 }}
-            className="mt-12 bg-bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-8 text-center"
+            className="mt-12 bg-bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-8 text-center"
           >
             <h3 className="text-xl font-semibold text-gray-900 dark:text-white mb-2">
               Application Tips

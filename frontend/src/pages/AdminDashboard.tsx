@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams, useNavigate } from 'react-router-dom';
@@ -481,7 +481,7 @@ const AdminDashboard: React.FC = () => {
 
           {/* Applicants Tab - User Profiles */}
           {activeTab === 'applicants' && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+            <div className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
               <div className="p-6 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-between">
                   <div>
@@ -511,7 +511,7 @@ const AdminDashboard: React.FC = () => {
               {/* User Profiles Table */}
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-white dark:bg-gray-700">
+                  <thead className="bg-[#fffff9] dark:bg-gray-700">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-medium text-black dark:text-gray-400 uppercase tracking-wider">User</th>
                       <th className="px-6 py-3 text-left text-xs font-medium text-black dark:text-gray-400 uppercase tracking-wider">Student ID</th>
@@ -616,7 +616,7 @@ const AdminDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.3 }}
-              className="bg-white dark:bg-gray-800 rounded-xl shadow-lg p-6"
+              className="bg-[#fffff9] dark:bg-gray-800 rounded-xl shadow-lg p-6"
             >
               <div className="flex items-center justify-between mb-6">
                 <h2 className="text-2xl font-bold text-gray-900 dark:text-white">Problem Statements</h2>
@@ -649,7 +649,7 @@ const AdminDashboard: React.FC = () => {
               ) : (
                 <div className="space-y-4">
                   {problemStatements.map((problem) => (
-                    <div key={problem._id} className="bg-white dark:bg-gray-700 rounded-lg p-6 border border-gray-200 dark:border-gray-600">
+                    <div key={problem._id} className="bg-[#fffff9] dark:bg-gray-700 rounded-lg p-6 border border-gray-200 dark:border-gray-600">
                       <div className="flex items-start justify-between">
                         <div className="flex-1">
                           <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-2">
@@ -802,7 +802,7 @@ const AdminDashboard: React.FC = () => {
 
           {/* Manage Posts Tab - Jobs Table */}
           {activeTab === 'manage-posts' && (
-            <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
+            <div className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700">
               <div className="p-6 border-b border-gray-200 dark:border-gray-700">
                 <div className="flex items-center justify-between">
                   <div>
@@ -814,7 +814,7 @@ const AdminDashboard: React.FC = () => {
                     <select
                       value={managePostsType}
                       onChange={(e) => setManagePostsType(e.target.value as 'jobs' | 'competitions' | 'certifications' | 'events')}
-                      className="px-3 bg-white py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm dark:bg-gray-700 dark:text-white"
+                      className="px-3 bg-[#fffff9] py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm dark:bg-gray-700 dark:text-white"
                     >
                       <option value="jobs">Jobs</option>
                       <option value="competitions">Competitions</option>
@@ -829,7 +829,7 @@ const AdminDashboard: React.FC = () => {
               {managePostsType === 'jobs' && (
                 <div className="overflow-x-auto">
                   <table className="w-full">
-                    <thead className="bg-white dark:bg-gray-700">
+                    <thead className="bg-[#fffff9] dark:bg-gray-700">
                       <tr>
                         <th className="px-6 py-3 text-left text-xs font-medium text-black dark:text-gray-400 uppercase tracking-wider">Job Details</th>
                         <th className="px-6 py-3 text-left text-xs font-medium text-black dark:text-gray-400 uppercase tracking-wider">Type & Location</th>

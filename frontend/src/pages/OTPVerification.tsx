@@ -1,4 +1,4 @@
-﻿import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Mail, Shield, ArrowLeft, RefreshCw } from 'lucide-react';
@@ -122,20 +122,20 @@ const OTPVerification: React.FC = () => {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F7F8FA] pt-20 pb-10 px-4">
+    <div className="min-h-screen flex items-center justify-center bg-gradient-to-b from-gray-900 to-black px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="w-full max-w-md bg-white rounded-2xl p-8 border border-[#EAECF0] shadow-sm"
+        className="w-full max-w-md rounded-xl p-6 backdrop-blur-sm border border-white/20 shadow-2xl"
       >
         {/* Logo / Branding */}
         <div className="text-center mb-8">
           <div className="mx-auto w-16 h-16 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full flex items-center justify-center mb-4">
             <Shield className="w-8 h-8 text-white" />
           </div>
-          <h1 className="text-2xl font-bold text-[#181D27] tracking-tight">Job Master</h1>
-          <p className="text-[#6B7280] text-sm mt-1">
+          <h1 className="text-3xl font-bold text-[#fdc42f]">Job Master</h1>
+          <p className="text-gray-400 mt-2">
             We've sent a 6-digit code to
           </p>
           <p className="text-[#fdc42f] font-medium">{email}</p>
@@ -144,9 +144,9 @@ const OTPVerification: React.FC = () => {
         {/* OTP Verification form */}
         <form className="space-y-4" onSubmit={handleSubmit}>
           <div>
-            <label className="block text-sm text-[#6B7280] mb-1">Enter Verification Code</label>
+            <label className="block text-sm text-gray-400 mb-1">Enter Verification Code</label>
             <div className="relative">
-              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-[#6B7280] w-5 h-5" />
+              <Mail className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
               <input
                 id="otp"
                 name="otp"
@@ -195,7 +195,7 @@ const OTPVerification: React.FC = () => {
                   </div>
                 </div>
                 <div>
-                  <p className="text-sm text-[#4B5563]">
+                  <p className="text-sm text-gray-300">
                     Resend available in
                   </p>
                   <p className="font-mono font-bold text-[#fdc42f] text-lg">
@@ -209,7 +209,7 @@ const OTPVerification: React.FC = () => {
           <button
             type="submit"
             disabled={isLoading || otp.length !== 6}
-            className="w-full bg-[#5E5CE6] text-white font-semibold py-2.5 rounded-xl hover:bg-[#4F4DD8] shadow-xs transition disabled:opacity-50 disabled:cursor-not-allowed"
+            className="w-full bg-[#fdc42f] text-black font-semibold py-2 rounded-full hover:bg-yellow-400 transition disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {isLoading ? 'Verifying...' : 'Verify Email'}
           </button>
@@ -245,7 +245,7 @@ const OTPVerification: React.FC = () => {
           <button
             type="button"
             onClick={handleBackToSignup}
-            className="w-full text-[#6B7280] hover:text-gray-200 py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center"
+            className="w-full text-gray-400 hover:text-gray-200 py-2 px-4 rounded-lg font-medium transition-colors flex items-center justify-center"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Signup
@@ -254,7 +254,7 @@ const OTPVerification: React.FC = () => {
 
         {/* Help Text */}
         <div className="mt-6 p-4 bg-gray-800/30 rounded-lg border border-gray-700">
-          <p className="text-sm text-[#4B5563] text-center">
+          <p className="text-sm text-gray-300 text-center">
             <strong>Didn't receive the code?</strong><br />
             Check your spam folder or try resending the code. You can resend every 30 seconds.
             {resendCooldown > 0 && (

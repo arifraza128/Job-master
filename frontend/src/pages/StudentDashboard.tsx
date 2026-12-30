@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-explicit-any */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import React, { useState, useMemo, useEffect, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -323,7 +323,7 @@ const StudentDashboard: React.FC = () => {
                   <select
                     value={selectedJobType}
                     onChange={(e) => setSelectedJobType(e.target.value as any)}
-                    className="pl-10 bg-[#F5F6F8]  w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
+                    className="pl-10 bg-[rgb(255,255,249)]  w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
                   >
                     <option value="all">All Types</option>
                     <option value="Full-time">Full-time</option>
@@ -337,7 +337,7 @@ const StudentDashboard: React.FC = () => {
                   <select
                     value={selectedLocation}
                     onChange={(e) => setSelectedLocation(e.target.value as any)}
-                    className="pl-10 w-full px-3 py-2 border bg-[#F5F6F8]  border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
+                    className="pl-10 w-full px-3 py-2 border bg-[rgb(255,255,249)]  border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
                   >
                     <option value="all">All Locations</option>
                     <option value="remote">Remote</option>
@@ -382,7 +382,7 @@ const StudentDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 mb-4"
+              className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 mb-4"
             >
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-2 dark:bg-gray-800 rounded-lg p-3">
                 <div className="lg:col-span-2">
@@ -393,7 +393,7 @@ const StudentDashboard: React.FC = () => {
                       placeholder="Search competitions, organizers, or descriptions..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-[#F5F6F8] placeholder:text-black w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                      className="pl-10 bg-[rgb(255,255,249)] placeholder:text-black w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                     />
                   </div>
                 </div>
@@ -403,7 +403,7 @@ const StudentDashboard: React.FC = () => {
                   <select
                     value={selectedCompetitionType}
                     onChange={(e) => setSelectedCompetitionType(e.target.value as any)}
-                    className="pl-10 bg-[#F5F6F8] w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
+                    className="pl-10 bg-[rgb(255,255,249)] w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
                   >
                     <option value="all">All Types</option>
                     <option value="hackathon">Hackathon</option>
@@ -449,7 +449,7 @@ const StudentDashboard: React.FC = () => {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.1 }}
-              className="bg-white dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 mb-4"
+              className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 mb-4"
             >
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-2 mb-2 dark:bg-gray-800 rounded-lg p-3">
                 <div className="lg:col-span-2">
@@ -460,7 +460,7 @@ const StudentDashboard: React.FC = () => {
                       placeholder="Search certifications, providers, or descriptions..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-[#F5F6F8] placeholder:text-black w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                      className="pl-10 bg-[rgb(255,255,249)] placeholder:text-black w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
                     />
                   </div>
                 </div>
@@ -470,7 +470,7 @@ const StudentDashboard: React.FC = () => {
                   <select
                     value={selectedCertificationType}
                     onChange={(e) => setSelectedCertificationType(e.target.value as any)}
-                    className="pl-10 bg-[#F5F6F8] w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
+                    className="pl-10 bg-[rgb(255,255,249)] w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors appearance-none"
                   >
                     <option value="all">All Types</option>
                     <option value="technical">Technical</option>
@@ -774,25 +774,25 @@ const StudentDashboard: React.FC = () => {
           >
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center">
               <div className="flex flex-col items-center">
-                <div className="w-40 h-40 bg-white rounded-full border-0 hover:border-2 hover:border-[rgb(255,186,24)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
+                <div className="w-40 h-40 bg-[#fffff9] rounded-full border-0 hover:border-2 hover:border-[rgb(255,186,24)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
                   <div className="text-3xl font-bold text-[rgb(255,186,24)]">{jobs.length}+</div>
                   <div className="text-base text-black font-bold">Jobs</div>
                 </div>
               </div>
               <div className="flex flex-col items-center">
-                <div className="w-40 h-40 bg-white rounded-full border-0 hover:border-2 hover:border-[rgb(229,57,53)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
+                <div className="w-40 h-40 bg-[#fffff9] rounded-full border-0 hover:border-2 hover:border-[rgb(229,57,53)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
                   <div className="text-3xl font-bold text-[rgb(229,57,53)]">{competitions.length}+</div>
                   <div className="text-base text-black font-bold">Competitions</div>
                 </div>
               </div>
               <div className="flex flex-col items-center">
-                <div className="w-40 h-40 bg-white rounded-full shadow-lg border-0 hover:border-2 hover:border-[rgb(25,118,210)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
+                <div className="w-40 h-40 bg-[#fffff9] rounded-full shadow-lg border-0 hover:border-2 hover:border-[rgb(25,118,210)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
                   <div className="text-3xl font-bold text-[rgb(25,118,210)]">{certifications.length}+</div>
                   <div className="text-base text-black font-bold">Certifications</div>
                 </div>
               </div>
               <div className="flex flex-col items-center">
-                <div className="w-40 h-40 bg-white rounded-full shadow-lg border-0 hover:border-2 hover:border-[rgb(0,191,165)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
+                <div className="w-40 h-40 bg-[#fffff9] rounded-full shadow-lg border-0 hover:border-2 hover:border-[rgb(0,191,165)] hover:shadow-xl hover:scale-110 transition-all duration-300 flex flex-col items-center justify-center mb-3" style={{ boxShadow: '0 6px 15px rgba(0, 0, 0, 0.1)' }}>
                   <div className="text-3xl font-bold text-[rgb(0,191,165)]">{problemStatements.length}+</div>
                   <div className="text-base text-black font-bold">Problem Statements</div>
                 </div>
