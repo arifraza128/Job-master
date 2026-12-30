@@ -1,7 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, ExternalLink, Building, Clock, IndianRupee, ScrollText  } from 'lucide-react';
+import { Award, ExternalLink, Building2, Clock, IndianRupee } from 'lucide-react';
 import toast from 'react-hot-toast';
 
 export interface Certification {
@@ -23,44 +22,34 @@ interface CertificationCardProps {
 }
 
 const CertificationCard: React.FC<CertificationCardProps> = ({ certification, index = 0 }) => {
-  // Safety check for certification prop
-  if (!certification) {
-    console.log('🔍 CertificationCard: certification prop is null/undefined');
-    return null;
-  }
+  if (!certification) return null;
 
-  console.log('🔍 CertificationCard: certification data:', certification);
+  const accentMap: Record<string, string> = {
+    industry: '#5030E5',
+    professional: '#8BC48A',
+    technical: '#FFA500',
+    academic: '#4DC2E2',
+    'skill-based': '#D8727D',
+  };
 
-  // Get certification type color
-  // const getCertificationTypeColor = (type: string) => {
-  //   switch (type) {
-  //     case 'technical':
-  //       return 'bg-blue-100 bg-blue-900 text-blue-700 text-blue-200';
-  //     case 'professional':
-  //       return 'bg-green-100 bg-green-900 text-green-700 text-green-200';
-  //     case 'academic':
-  //       return 'bg-purple-100 bg-purple-900 text-purple-700 text-purple-200';
-  //     case 'industry':
-  //       return 'bg-orange-100 bg-orange-900 text-orange-700 text-orange-200';
-  //     case 'skill-based':
-  //       return 'bg-pink-100 bg-pink-900 text-pink-700 text-pink-200';
-  //     default:
-  //       return 'bg-gray-100 bg-gray-700 text-gray-700 text-gray-300';
-  //   }
-  // };
+  const pillMap: Record<string, string> = {
+    industry: 'bg-[#5030E5]/10 text-[#5030E5]',
+    professional: 'bg-[#83C29D]/20 text-[#68B266]',
+    technical: 'bg-[#DFA874]/20 text-[#D58D49]',
+    academic: 'bg-[#4DC2E2]/15 text-[#0284C7]',
+    'skill-based': 'bg-[#D8727D]/15 text-[#D8727D]',
+  };
 
   const handleApply = () => {
-    // Check if it's a URL or email/phone
-    if (certification.applicationLink.startsWith('http://') || certification.applicationLink.startsWith('https://')) {
-      window.open(certification.applicationLink, '_blank');
+    if (!certification.applicationLink) {
+      toast.error('Enrollment link unavailable');
+      return;
+    }
+    if (/^https?:\/\//i.test(certification.applicationLink)) {
+      window.open(certification.applicationLink, '_blank', 'noopener,noreferrer');
     } else if (certification.applicationLink.includes('@')) {
-      // Email address
       window.open(`mailto:${certification.applicationLink}`, '_blank');
-    } else if (certification.applicationLink.includes('+') || certification.applicationLink.replace(/\D/g, '').length >= 10) {
-      // Phone number
-      window.open(`tel:${certification.applicationLink}`, '_blank');
     } else {
-      // Other text - just copy to clipboard
       navigator.clipboard.writeText(certification.applicationLink);
       toast.success('Application link copied to clipboard!');
     }
@@ -68,88 +57,67 @@ const CertificationCard: React.FC<CertificationCardProps> = ({ certification, in
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.3, delay: index * 0.1 }}
-      className=" rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-700 overflow-hidden h-full flex flex-col"
-      style={{
-        background: 'var(--card-bg)',
-      }}
-      data-aos="fade-up"
-      data-aos-delay={index * 100}
+      transition={{ duration: 0.22, delay: Math.min(index * 0.04, 0.25) }}
+      className="bg-white dark:bg-gray-900 rounded-2xl p-5 border border-[#E5E7EB]/90 dark:border-gray-800 hover:shadow-md hover:-translate-y-0.5 transition-all duration-200 flex flex-col h-full"
     >
-      {/* Header Section */}
-      <div className="p-4 pb-3 flex-1">
-        <div className="flex justify-between items-start mb-3">
-          <div className="flex-1 min-w-0">
-            <h3 className="text-xl font-bold text-gray-900  mb-2 leading-tight line-clamp-2">
-              {certification.title || 'Untitled Certification'}
-            </h3>
-            <div className="flex items-center space-x-2 text-black mb-2">
-              <Building className="w-4 h-4 flex-shrink-0 text-black" />
-              <span className="font-medium truncate">{certification.provider || 'Unknown Provider'}</span>
-            </div>
-          </div>
-          <div className="ml-3 p-2.5 rounded-xl  border-blue-800/50 flex-shrink-0">
-            <Award className="w-5 h-5 text-black" />
-          </div>
-        </div>
+      {/* Project M. Top Accent Bar */}
+      <div
+        className="h-[3px] w-full rounded-full mb-4"
+        style={{ backgroundColor: accentMap[certification.type] || '#5030E5' }}
+      />
 
-        {/* Certification Type Badge */}
-        <div className="mb-3 flex items-center justify-between">
-          <span className={`inline-flex items-center px-0 py-1.5 rounded-full text-xs font-semibold`}>
-            <ScrollText className="mr-2 w-4 h-4 text-black" />
-            {certification.type ? certification.type.charAt(0).toUpperCase() + certification.type.slice(1) : 'Certification'}
-          </span>
-          
-          {/* Duration Badge */}
-          <span className="inline-flex items-center text-xs font-semibold text-black">
-            <Clock className="w-4 h-4 mr-1 text-black" />
-            {certification.duration || 'Duration not specified'}
-          </span>
-        </div>
+      {/* Top Row */}
+      <div className="flex items-center justify-between gap-2 mb-3">
+        <span
+          className={`px-2.5 py-0.5 rounded-[4px] text-[11px] font-semibold capitalize ${
+            pillMap[certification.type] || 'bg-[#5030E5]/10 text-[#5030E5]'
+          }`}
+        >
+          {certification.type}
+        </span>
+        <Award className="w-4 h-4 text-[#5030E5]" />
+      </div>
 
-        {/* Cost */}
-        <div className="mb-3">
-          <div className="flex items-center space-x-2 text-sm text-black">
-            <IndianRupee className="w-4 h-4 flex-shrink-0 text-black" />
-            <div className="min-w-0">
-              <span className="whitespace-nowrap">
-                 {certification.cost || 'Free'}
-              </span>
-            </div>
-          </div>
-        </div>
+      {/* Title & Provider */}
+      <h3 className="text-[17px] font-semibold text-[#0D062D] dark:text-white leading-snug mb-1">
+        {certification.title}
+      </h3>
+      <div className="flex items-center gap-1.5 text-[12px] font-medium text-[#787486] mb-2.5">
+        <Building2 className="w-3.5 h-3.5 shrink-0" />
+        <span className="truncate">{certification.provider}</span>
       </div>
 
       {/* Description */}
-      <div className="px-4 pb-3">
-        <p className="text-black text-sm leading-relaxed line-clamp-3">
-          {certification.description || 'No description available'}
-        </p>
-      </div>
+      <p className="text-[12px] text-[#787486] dark:text-gray-400 leading-relaxed line-clamp-3 mb-4">
+        {certification.description}
+      </p>
 
-      {/* Apply Button */}
-      <div className="px-4 pb-4 mt-auto">
-        {/* <button
-          onClick={handleApply}
-          className="w-full py-3 px-4 rounded-xl font-semibold transition-all duration-300 flex items-center justify-center space-x-2 shadow-lg hover:shadow-xl transform hover:-translate-y-0.5 backdrop-blur-md border border-white/20 relative overflow-hidden group bg-gradient-to-r from-blue-600/90 to-purple-600/90 hover:from-blue-700 hover:to-purple-700 text-white hover:shadow-xl hover:-translate-y-0.5"
-          style={{
-            backdropFilter: 'blur(10px)',
-            WebkitBackdropFilter: 'blur(10px)'
-          }}
-        > */}
+      {/* Meta & Action */}
+      <div className="mt-auto pt-3 border-t border-[#F0F0F0] dark:border-gray-800 space-y-2.5">
+        <div className="flex items-center justify-between text-[11.5px] text-[#787486] gap-2">
+          {certification.duration && (
+            <span className="inline-flex items-center gap-1">
+              <Clock className="w-3.5 h-3.5" />
+              {certification.duration}
+            </span>
+          )}
+          {certification.cost && (
+            <span className="inline-flex items-center gap-1 font-medium text-[#0D062D] dark:text-gray-200 truncate">
+              <IndianRupee className="w-3 h-3 text-[#68B266] shrink-0" />
+              <span className="truncate">{certification.cost}</span>
+            </span>
+          )}
+        </div>
+
         <button
-            onClick={handleApply}
-            className="w-fit py-1.5 px-3 rounded-md font-semibold transition-all duration-300 flex items-center justify-center space-x-1 shadow-lg hover:shadow-xl transform backdrop-blur-md border border-white/20 relative overflow-hidden group bg-gradient-to-r from-indigo-600/90 to-blue-600/90 hover:from-indigo-700 hover:to-blue-700 text-white hover:shadow-xl"
-            style={{
-                backdropFilter: 'blur(10px)',
-                WebkitBackdropFilter: 'blur(10px)'
-            }}
-            >
-          
-          <span className="relative z-10">Apply Now</span>
-          <ExternalLink className="w-4 h-4 relative z-10 text-white" />
+          type="button"
+          onClick={handleApply}
+          className="w-full py-2 px-3 rounded-lg text-[12px] font-semibold bg-[#5030E5] hover:bg-[#4024C7] text-white transition inline-flex items-center justify-center gap-1.5"
+        >
+          <span>Explore Certification</span>
+          <ExternalLink className="w-3.5 h-3.5" />
         </button>
       </div>
     </motion.div>

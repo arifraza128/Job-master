@@ -285,14 +285,33 @@ const StudentDashboard: React.FC = () => {
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              className="mb-5"
+              className="mb-5 flex flex-wrap items-center justify-between gap-3"
             >
-              <h1 className="text-[22px] font-semibold text-[#181D27] dark:text-white tracking-tight">
-                Hello{user?.name ? `, ${user.name}` : ''}
-              </h1>
-              <p className="text-[13px] text-[#6B7280] dark:text-gray-400 mt-0.5">
-                Discover verified job postings, competitions, certifications, and events from trusted organizations.
-              </p>
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h1 className="text-[28px] font-bold text-[#0D062D] dark:text-white tracking-tight capitalize">
+                    {activeTab === 'problem-statements'
+                      ? 'Problem Statements'
+                      : activeTab === 'competitions'
+                      ? 'Competitions & Hackathons'
+                      : activeTab}
+                  </h1>
+                  <span className="px-2.5 py-0.5 rounded-full bg-[#5030E5]/10 text-[#5030E5] text-xs font-semibold">
+                    {activeTab === 'jobs'
+                      ? filteredJobs.length
+                      : activeTab === 'competitions'
+                      ? filteredCompetitions.length
+                      : activeTab === 'certifications'
+                      ? filteredCertifications.length
+                      : activeTab === 'events'
+                      ? filteredEvents.length
+                      : filteredProblemStatements.length}
+                  </span>
+                </div>
+                <p className="text-[13px] text-[#787486] dark:text-gray-400 mt-0.5">
+                  Discover verified opportunities tailored for your career growth.
+                </p>
+              </div>
             </motion.div>
           )}
 
