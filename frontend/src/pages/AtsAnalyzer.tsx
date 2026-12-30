@@ -401,8 +401,8 @@ const AtsAnalyzer: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#fffff9] flex flex-col">
-      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+    <div className="min-h-screen bg-[#F7F8FA] dark:bg-gray-950 flex flex-col">
+      <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-5">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}

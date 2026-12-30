@@ -2,11 +2,12 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useSearchParams, useNavigate } from 'react-router-dom';
-import { Plus, Trash2, Eye, Building, MapPin, Calendar, Clock, AlertTriangle, X, Trophy, Award, Briefcase, Edit, Info, UserCheck, FileText, Scan } from 'lucide-react';
+import { Plus, Trash2, Eye, Building, MapPin, Calendar, Clock, AlertTriangle, X, Trophy, Award, Briefcase, Edit, Info, UserCheck, FileText, Scan, LayoutGrid } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 // Loading components available for future use
 // import { SkeletonTable, SkeletonStatsCard, PageLoading } from '../components/LoadingComponents';
 import SimpleFooter from '../components/SimpleFooter';
+import AdminOverview from '../components/AdminOverview';
 import toast from 'react-hot-toast';
 
 import CreateJob from './CreateJob';
@@ -21,7 +22,7 @@ const AdminDashboard: React.FC = () => {
   const { jobs, competitions, certifications, events, deleteJob, deleteCompetition, deleteCertification, deleteEvent, updateJob, updateCompetition, updateCertification, updateEvent, fetchJobs, fetchCompetitions, fetchCertifications, fetchEvents, isJobsLoading, isCompetitionsLoading, isCertificationsLoading, isEventsLoading } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const navigate = useNavigate();
-  const [activeTab, setActiveTab] = useState<'jobs' | 'competitions' | 'certifications' | 'events' | 'manage-posts' | 'applicants' | 'problem-statements'>('manage-posts');
+  const [activeTab, setActiveTab] = useState<'overview' | 'jobs' | 'competitions' | 'certifications' | 'events' | 'manage-posts' | 'applicants' | 'problem-statements'>('overview');
   const [managePostsType, setManagePostsType] = useState<'jobs' | 'competitions' | 'certifications' | 'events'>('jobs');
   const [deleteModal, setDeleteModal] = useState<{ isOpen: boolean; itemId: string | null; itemTitle: string; itemType: 'job' | 'competition' | 'certification' | 'event' | 'problem-statement' }>({
     isOpen: false,
@@ -118,13 +119,23 @@ const AdminDashboard: React.FC = () => {
   // Sync activeTab with URL query parameters
   useEffect(() => {
     const tabParam = searchParams.get('tab');
-    if (tabParam && ['jobs', 'competitions', 'certifications', 'events', 'manage-posts', 'applicants', 'problem-statements'].includes(tabParam)) {
-      setActiveTab(tabParam as 'jobs' | 'competitions' | 'certifications' | 'events' | 'manage-posts' | 'applicants' | 'problem-statements');
+    if (tabParam && ['overview', 'jobs', 'competitions', 'certifications', 'events', 'manage-posts', 'applicants', 'problem-statements'].includes(tabParam)) {
+      setActiveTab(tabParam as 'overview' | 'jobs' | 'competitions' | 'certifications' | 'events' | 'manage-posts' | 'applicants' | 'problem-statements');
     } else if (!tabParam) {
-      // Default to manage-posts when no tab parameter is present
-      setActiveTab('manage-posts');
+      setActiveTab('overview');
     }
   }, [searchParams]);
+
+  // Ensure overview metrics are populated
+  useEffect(() => {
+    if (activeTab === 'overview') {
+      if (jobs.length === 0) fetchJobs();
+      if (competitions.length === 0) fetchCompetitions();
+      if (certifications.length === 0) fetchCertifications();
+      if (events.length === 0) fetchEvents();
+      if (userProfiles.length === 0) fetchUserProfiles();
+    }
+  }, [activeTab, jobs.length, competitions.length, certifications.length, events.length, userProfiles.length, fetchJobs, fetchCompetitions, fetchCertifications, fetchEvents, fetchUserProfiles]);
 
   // Fetch jobs, competitions, certifications, and events when managePostsType changes
   useEffect(() => {
@@ -387,6 +398,7 @@ const AdminDashboard: React.FC = () => {
   };
 
   const tabs = [
+    { id: 'overview', label: 'Overview', icon: LayoutGrid },
     { id: 'manage-posts', label: 'Manage Posts', icon: Briefcase },
     { id: 'jobs', label: 'Jobs', icon: Plus },
     { id: 'competitions', label: 'Competitions', icon: Trophy },
@@ -398,94 +410,63 @@ const AdminDashboard: React.FC = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-[#fffff9] dark:bg-gray-900">
-      <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Admin Dashboard
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400">
-            Manage job postings anddin monitor student engagement.
-          </p>
-        </motion.div>
-
-        {/* Tab Navigation */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 mb-8"
-        >
-          {/* Mobile Dropdown Navigation */}
-          <div className="block lg:hidden p-4 border-b border-gray-200 dark:border-gray-700">
-            <label htmlFor="tab-select" className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-2">
-              Select Tab
-            </label>
-            <select
-              id="tab-select"
-              value={activeTab}
-              onChange={(e) => handleTabChange(e.target.value as 'jobs' | 'competitions' | 'certifications' | 'events' | 'manage-posts' | 'applicants' | 'problem-statements')}
-              className="w-full px-4 py-3 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-base transition-all duration-200 dark:bg-gray-700 dark:text-white"
-            >
-              {tabs.map(tab => (
-                <option key={tab.id} value={tab.id}>
-                  {tab.label}
-                </option>
-              ))}
-            </select>
-            {/* Mobile Active Tab Indicator */}
-            <div className="mt-3 flex items-center space-x-2">
-              {(() => {
-                const activeTabData = tabs.find(tab => tab.id === activeTab);
-                const Icon = activeTabData?.icon;
-                return (
-                  <>
-                    {Icon && <Icon className="w-4 h-4 text-blue-600 dark:text-blue-400" />}
-                    <span className="text-sm font-medium text-blue-600 dark:text-blue-400">
-                      {activeTabData?.label}
-                    </span>
-                  </>
-                );
-              })()}
+    <div className="min-h-screen bg-[#F7F8FA] dark:bg-gray-950">
+      <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {activeTab !== 'overview' && (
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 flex flex-wrap items-center justify-between gap-3"
+          >
+            <div>
+              <h1 className="text-[20px] font-semibold text-[#181D27] dark:text-white">
+                Admin Dashboard
+              </h1>
+              <p className="text-[13px] text-[#6B7280] dark:text-gray-400">
+                Manage job postings and monitor student engagement.
+              </p>
             </div>
-          </div>
-
-          {/* Desktop Tab Navigation */}
-          <div className="hidden lg:flex border-b border-gray-200 dark:border-gray-700">
-            {tabs.map(tab => {
-              const Icon = tab.icon;
-              return (
-                <button
-                  key={tab.id}
-                  onClick={() => handleTabChange(tab.id as 'jobs' | 'competitions' | 'certifications' | 'events' | 'manage-posts')}
-                  className={`flex items-center space-x-2 px-6 py-4 font-medium transition-all duration-300 backdrop-blur-md ${activeTab === tab.id
-                    ? 'text-blue-600 dark:text-blue-400 border-b-2 border-blue-600 dark:border-blue-400 bg-blue-50/80 dark:bg-blue-900/20'
-                    : 'text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-gray-50/50 dark:hover:bg-gray-700/50'
+            <div className="flex flex-wrap gap-1.5 bg-white dark:bg-gray-900 p-1 rounded-xl border border-[#EAECF0] dark:border-gray-800">
+              {tabs.map((tab) => {
+                const Icon = tab.icon;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => handleTabChange(tab.id)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[12px] font-medium transition ${
+                      activeTab === tab.id
+                        ? 'bg-[#F4F5F7] dark:bg-gray-800 text-[#5E5CE6] font-semibold'
+                        : 'text-[#6B7280] hover:text-[#181D27] dark:hover:text-white'
                     }`}
-                  style={{
-                    backdropFilter: 'blur(10px)',
-                    WebkitBackdropFilter: 'blur(10px)'
-                  }}
-                >
-                  <Icon className="w-5 h-5" />
-                  <span>{tab.label}</span>
-                </button>
-              );
-            })}
-          </div>
-        </motion.div>
+                  >
+                    <Icon className="w-3.5 h-3.5" />
+                    <span>{tab.label}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
 
         {/* Tab Content */}
         <motion.div
           key={activeTab}
-          initial={{ opacity: 0, x: 20 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.3 }}
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.2 }}
         >
+          {/* Overview Tab - Dribbble Admin Dashboard */}
+          {activeTab === 'overview' && (
+            <AdminOverview
+              jobs={jobs}
+              competitionsCount={competitions.length}
+              certificationsCount={certifications.length}
+              eventsCount={events.length}
+              applicantsCount={userProfiles.length}
+              onNavigateTab={handleTabChange}
+            />
+          )}
+
           {/* Jobs Tab - Direct Form */}
           {activeTab === 'jobs' && <CreateJob />}
 

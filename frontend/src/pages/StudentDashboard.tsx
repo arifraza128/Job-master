@@ -265,46 +265,40 @@ const StudentDashboard: React.FC = () => {
   }, [fetchProblemStatements]);
 
   return (
-    <div className="min-h-screen bg-[#fffff9] dark:bg-gray-900 py-2">
-      <div className=" rounded-2xl transition-all duration-300 border border-gray-100 dark:border-gray-700 overflow-hidden"
-        style={{
-          background: 'var(--dashboard-bg)',
-        }}>
-        <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div className="min-h-screen bg-[#F7F8FA] dark:bg-gray-950 py-2">
+      <div className="overflow-hidden">
+        <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-6 py-4">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mb-4"
+            className="mb-5"
           >
-            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+            <h1 className="text-[22px] font-semibold text-[#181D27] dark:text-white tracking-tight">
               Hello{user?.name ? `, ${user.name}` : ''}
             </h1>
-            <h2 className="text-xl font-semibold text-gray-700 dark:text-gray-300 mb-2">
-              Browse Opportunities
-            </h2>
-            <p className="text-gray-600 dark:text-gray-300">
-              Discover verified job postings, competitions, and certifications from trusted organizations.
+            <p className="text-[13px] text-[#6B7280] dark:text-gray-400 mt-0.5">
+              Discover verified job postings, competitions, certifications, and events from trusted organizations.
             </p>
           </motion.div>
 
           {/* Filters Section - Jobs */}
           {activeTab === 'jobs' && (
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              className="bg-[#fffff9] dark:bg-gray-800 rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 p-3 mb-4"
+              transition={{ delay: 0.05 }}
+              className="bg-white dark:bg-gray-900 rounded-2xl border border-[#EAECF0] dark:border-gray-800 p-4 mb-5"
             >
-              <div className="grid grid-cols-1 lg:grid-cols-4 gap-2 mb-2 dark:bg-gray-800 rounded-lg p-3">
+              <div className="grid grid-cols-1 lg:grid-cols-4 gap-3 mb-2">
                 <div className="lg:col-span-2">
-                  <div className="relative ">
-                    <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-black w-5 h-5" />
+                  <div className="relative">
+                    <Search className="absolute left-3.5 top-1/2 transform -translate-y-1/2 text-[#8E95A2] w-4 h-4" />
                     <input
                       type="text"
                       placeholder="Search jobs, companies, or skills..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
-                      className="pl-10 bg-[rgb(255,255,249)]  placeholder:text-black w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent dark:bg-gray-700 dark:text-white transition-colors"
+                      className="pl-10 bg-[#F5F6F8] placeholder:text-[#8E95A2] w-full px-3 py-2 text-[13px] border border-transparent rounded-xl focus:border-[#5E5CE6]/40 focus:bg-white focus:outline-none dark:bg-gray-800 dark:text-white transition-colors"
                     />
                   </div>
                 </div>

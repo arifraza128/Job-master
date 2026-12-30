@@ -9,7 +9,7 @@ import { ThemeProvider } from './contexts/ThemeContext';
 import { SideMenuProvider } from './contexts/SideMenuContext';
 
 import SmartNavbar from './components/SmartNavbar';
-import { GlobalStudentSideMenu } from './components/SideMenu';
+import DashboardShell from './components/DashboardShell';
 import LandingPage from './pages/LandingPage';
 import StudentSignup from './pages/StudentSignup';
 import StudentLogin from './pages/StudentLogin';
@@ -138,17 +138,12 @@ const AppContent: React.FC = () => {
     });
   }, []);
 
-  return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-900 transition-colors">
-      <Router>
-        <SideMenuProvider>
-        <SmartNavbar />
-        <GlobalStudentSideMenu />
-        <Routes>
-          <Route 
-            path="/" 
-            element={<SmartRedirect />} 
-          />
+  const appRoutes = (
+    <Routes>
+      <Route 
+        path="/" 
+        element={<SmartRedirect />} 
+      />
           <Route 
             path="/signup" 
             element={!isLoading && user ? (user.role === 'admin' ? <Navigate to="/admin" replace /> : <Navigate to="/dashboard" replace />) : <StudentSignup />} 
@@ -268,6 +263,20 @@ const AppContent: React.FC = () => {
           <Route path="/reset-password/:token" element={<ResetPassword />} />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
+  );
+
+  return (
+    <div className="min-h-screen bg-[#F7F8FA] dark:bg-gray-950 transition-colors">
+      <Router>
+        <SideMenuProvider>
+          {user ? (
+            <DashboardShell>{appRoutes}</DashboardShell>
+          ) : (
+            <>
+              <SmartNavbar />
+              {appRoutes}
+            </>
+          )}
         </SideMenuProvider>
       </Router>
       <Toaster 
