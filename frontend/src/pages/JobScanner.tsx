@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+﻿import React, { useEffect, useState } from 'react';
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import {
@@ -331,13 +331,13 @@ const JobScanner: React.FC = () => {
   const StatusIcon = statusStyle.Icon;
 
   return (
-    <div className="min-h-screen bg-[#fffff9] flex flex-col">
+    <div className="min-h-screen bg-[#fffffb] dark:bg-gray-900 flex flex-col">
       <div className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex flex-wrap items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-gray-200"
+          className="flex flex-wrap items-center justify-between gap-4 bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700"
         >
           <div className="flex items-center space-x-3">
             <div className="w-12 h-12 rounded-xl bg-blue-100 border border-blue-200 flex items-center justify-center">
@@ -358,11 +358,11 @@ const JobScanner: React.FC = () => {
 
           {modelInfo?.url_model && modelInfo?.job_model && (
             <div className="flex gap-3 text-xs">
-              <div className="bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
+              <div className="bg-[#fffef4] dark:bg-gray-900/50 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                 <span className="text-gray-500">URL Model AUC:</span>{' '}
                 <strong className="text-gray-900">{modelInfo.url_model.roc_auc}</strong>
               </div>
-              <div className="bg-gray-50 px-3 py-2 rounded-lg border border-gray-200">
+              <div className="bg-[#fffef4] dark:bg-gray-900/50 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                 <span className="text-gray-500">Job Model AUC:</span>{' '}
                 <strong className="text-gray-900">{modelInfo.job_model.roc_auc}</strong>
               </div>
@@ -373,7 +373,7 @@ const JobScanner: React.FC = () => {
         {/* URL Input Form */}
         <form
           onSubmit={handleSubmit}
-          className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200"
+          className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700"
         >
           <h2 className="text-base font-semibold text-gray-900 mb-3">
             Verify Job Link Authenticity
@@ -384,7 +384,7 @@ const JobScanner: React.FC = () => {
               value={url}
               onChange={(e) => setUrl(e.target.value)}
               placeholder="Paste a job application link (e.g. https://company.com/careers/software-engineer)"
-              className="flex-1 border border-gray-300 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white text-gray-900"
+              className="flex-1 border border-[#dcd8c5] dark:border-gray-700 px-4 py-3 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-[#fffffb] dark:bg-gray-900 text-gray-900 dark:text-white"
             />
             <button
               type="submit"
@@ -411,7 +411,7 @@ const JobScanner: React.FC = () => {
           <motion.div
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200 space-y-6"
+            className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700 space-y-6"
           >
             {/* Classification Banner + Quick Actions */}
             <div
@@ -601,7 +601,7 @@ const JobScanner: React.FC = () => {
 
               {result.extracted_data ? (
                 <div className="space-y-5">
-                  <div className="p-4 rounded-xl bg-gradient-to-r from-slate-50 to-blue-50/60 border border-slate-200 space-y-3">
+                  <div className="p-4 rounded-xl bg-[#fffef4] dark:bg-gray-900/50 border border-[#e6e3d3] dark:border-gray-700 space-y-3">
                     <div>
                       <p className="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">
                         Role / Page Title
@@ -625,7 +625,7 @@ const JobScanner: React.FC = () => {
                       result.extracted_data.contact_emails?.length > 0) && (
                       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 pt-2 border-t border-slate-200/80">
                         {result.extracted_data.location && (
-                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                          <div className="flex items-start gap-2 bg-[#fffff9] dark:bg-gray-800 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                             <MapPin className="w-4 h-4 text-slate-500 mt-0.5 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
@@ -638,7 +638,7 @@ const JobScanner: React.FC = () => {
                           </div>
                         )}
                         {result.extracted_data.employment_type && (
-                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                          <div className="flex items-start gap-2 bg-[#fffff9] dark:bg-gray-800 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                             <Briefcase className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
@@ -651,7 +651,7 @@ const JobScanner: React.FC = () => {
                           </div>
                         )}
                         {result.extracted_data.salary && (
-                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                          <div className="flex items-start gap-2 bg-[#fffff9] dark:bg-gray-800 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                             <DollarSign className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
@@ -664,7 +664,7 @@ const JobScanner: React.FC = () => {
                           </div>
                         )}
                         {result.extracted_data.duration && (
-                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                          <div className="flex items-start gap-2 bg-[#fffff9] dark:bg-gray-800 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                             <Calendar className="w-4 h-4 text-blue-500 mt-0.5 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
@@ -677,7 +677,7 @@ const JobScanner: React.FC = () => {
                           </div>
                         )}
                         {result.extracted_data.experience && (
-                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                          <div className="flex items-start gap-2 bg-[#fffff9] dark:bg-gray-800 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                             <Award className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
@@ -690,7 +690,7 @@ const JobScanner: React.FC = () => {
                           </div>
                         )}
                         {result.extracted_data.contact_emails?.length > 0 && (
-                          <div className="flex items-start gap-2 bg-white px-3 py-2 rounded-lg border border-slate-200/80">
+                          <div className="flex items-start gap-2 bg-[#fffff9] dark:bg-gray-800 px-3 py-2 rounded-lg border border-[#e6e3d3] dark:border-gray-700">
                             <Mail className="w-4 h-4 text-rose-500 mt-0.5 shrink-0" />
                             <div className="min-w-0">
                               <p className="text-[10px] uppercase tracking-wider text-slate-400 font-semibold">
@@ -730,7 +730,7 @@ const JobScanner: React.FC = () => {
                             ).map((section, idx) => (
                               <div
                                 key={idx}
-                                className="p-4 rounded-xl bg-white border border-gray-200 shadow-sm space-y-2.5"
+                                className="p-4 rounded-xl bg-[#fffff9] dark:bg-gray-800 border border-[#e6e3d3] dark:border-gray-700 shadow-sm space-y-2.5"
                               >
                                 <div className="flex items-center gap-2 border-b border-gray-100 pb-2">
                                   <ListChecks className="w-4 h-4 text-blue-600 shrink-0" />
@@ -789,7 +789,7 @@ const JobScanner: React.FC = () => {
                           )}
                         </>
                       ) : result.extracted_data.job_description ? (
-                        <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-sm text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
+                        <div className="p-4 rounded-xl bg-[#fffef4] dark:bg-gray-900/50 border border-[#e6e3d3] dark:border-gray-700 text-sm text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
                           {result.extracted_data.job_description}
                         </div>
                       ) : (
@@ -810,7 +810,7 @@ const JobScanner: React.FC = () => {
                           </span>
                         )}
                       </div>
-                      <div className="p-4 rounded-xl bg-gray-50 border border-gray-200 text-xs font-mono text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
+                      <div className="p-4 rounded-xl bg-[#fffef4] dark:bg-gray-900/50 border border-[#e6e3d3] dark:border-gray-700 text-xs font-mono text-gray-700 whitespace-pre-line max-h-96 overflow-y-auto leading-relaxed">
                         {result.extracted_data.job_description || 'No text extracted.'}
                       </div>
                     </div>
@@ -828,7 +828,7 @@ const JobScanner: React.FC = () => {
 
         {/* Recent Scans */}
         {history.length > 0 && (
-          <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-200">
+          <div className="bg-[#fffff9] dark:bg-gray-800 p-6 rounded-2xl shadow-sm border border-[#e6e3d3] dark:border-gray-700">
             <div className="flex items-center gap-2 mb-4">
               <Clock className="w-5 h-5 text-gray-500" />
               <h3 className="text-base font-semibold text-gray-900">Recent Scans</h3>
