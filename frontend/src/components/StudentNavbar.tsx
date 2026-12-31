@@ -25,7 +25,7 @@ import JobFocusModal from './JobFocusModal';
 
 const StudentNavbar: React.FC = () => {
   const { user, logout, unreadNotifications, markNotificationAsRead, markAllNotificationsAsRead, clearAllNotifications } = useAuth();
-  const { toggleSideMenu } = useSideMenu();
+  const { isSideMenuOpen, toggleSideMenu, closeSideMenu } = useSideMenu();
   const location = useLocation();
   const navigate = useNavigate();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -106,29 +106,41 @@ const StudentNavbar: React.FC = () => {
   };
 
   return (
-    <motion.nav 
-      initial={{ y: -100, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      className="bg-[#fffff9] border-b border-gray-200 sticky top-0 z-50 shadow-lg"
+    <nav
+      className="bg-[#fffff9] border-b border-gray-200 sticky top-0 z-40 shadow-sm"
     >
       <div className="max-w-7xl xl:max-w-8xl 2xl:max-w-none mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Left Section - Logo and Menu Button */}
           <div className="flex items-center space-x-3">
-            {/* Menu Button */}
-            <motion.button
+            {/* Hamburger / Close Toggle Button */}
+            <button
               type="button"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              aria-label={isSideMenuOpen ? 'Close navigation sidebar' : 'Open navigation sidebar'}
+              aria-expanded={isSideMenuOpen}
+              aria-controls="student-sidebar-drawer"
               onClick={(e) => {
                 e.stopPropagation();
                 setIsMobileMenuOpen(false);
+                setIsNotificationMenuOpen(false);
+                setIsUserMenuOpen(false);
                 toggleSideMenu();
               }}
-              className="p-2 rounded-xl bg-[#fffff9] text-gray-700 hover:bg-gray-50 transition-all duration-300 border border-gray-200"
+              className="relative w-10 h-10 flex items-center justify-center rounded-xl bg-[#fffff9] text-gray-800 hover:bg-gray-100 active:scale-95 transition-colors duration-150 border border-gray-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
             >
-              <Menu className="w-5 h-5 text-black" />
-            </motion.button>
+              <span className="relative w-5 h-5 flex items-center justify-center">
+                <Menu
+                  className={`w-5 h-5 text-black absolute transition-all duration-200 ease-out ${
+                    isSideMenuOpen ? 'opacity-0 rotate-90 scale-75' : 'opacity-100 rotate-0 scale-100'
+                  }`}
+                />
+                <X
+                  className={`w-5 h-5 text-black absolute transition-all duration-200 ease-out ${
+                    isSideMenuOpen ? 'opacity-100 rotate-0 scale-100' : 'opacity-0 -rotate-90 scale-75'
+                  }`}
+                />
+              </span>
+            </button>
             
             <Link to="/dashboard" className="flex items-center space-x-3 group">
               <motion.div 
@@ -357,7 +369,10 @@ const StudentNavbar: React.FC = () => {
           <div className="md:hidden">
             <motion.button
               whileTap={{ scale: 0.95 }}
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+              onClick={() => {
+                closeSideMenu();
+                setIsMobileMenuOpen(!isMobileMenuOpen);
+              }}
               className="p-2 rounded-xl bg-[#fffff9] text-gray-700 border border-gray-200"
             >
               {isMobileMenuOpen ? <X className="w-6 h-6 text-black" /> : <Menu className="w-6 h-6 text-black" />}
@@ -608,7 +623,7 @@ const StudentNavbar: React.FC = () => {
         notificationTitle={focusedNotification?.title}
         notificationMessage={focusedNotification?.message}
       />
-    </motion.nav>
+    </nav>
   );
 };
 
